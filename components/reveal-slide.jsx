@@ -3,31 +3,33 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import Image from 'next/image';
 import { useGSAP } from '@gsap/react';
-import { ArrowLeftRightIcon, ChevronsLeftRight } from 'lucide-react';
+import { ChevronsLeftRight } from 'lucide-react';
 import { cn } from '@/util/cn';
+import { useAppReadyCtx } from '@/context/app-loader-ctx';
 
 export function RevealSlider({ leftUrl, rightUrl }) {
   const container = useRef(null);
   const handle = useRef(null);
   const reveal = useRef(null);
+  const appReady = useAppReadyCtx();
 
   useGSAP(() => {
+    if (!appReady) return;
     const box = () => container.current.getBoundingClientRect();
 
-    const setHandle = gsap.quickSetter(handle.current, 'x', 'px');
+    const recta = box();
+    console.log('RECT WIDTH:', recta.width);
 
-    // 👇 clip-path setter (string)
+    const setHandle = gsap.quickSetter(handle.current, 'x', 'px');
     const setClip = gsap.quickSetter(reveal.current, 'clipPath');
 
     const applyClip = (percent) => {
-      // percent = handle from LEFT (0–100)
-
       const clip = `polygon(
-        100% 0,
-        100% 100%,
-        ${percent}% 100%,
-        ${percent}% 0
-      )`;
+      100% 0,
+      100% 100%,
+      ${percent}% 100%,
+      ${percent}% 0
+    )`;
 
       setClip(clip);
     };
@@ -36,12 +38,9 @@ export function RevealSlider({ leftUrl, rightUrl }) {
       const rect = box();
       let percent = ((clientX - rect.left) / rect.width) * 100;
 
-      percent = gsap.utils.clamp(1, 99, percent);
+      percent = gsap.utils.clamp(0, 100, percent);
 
-      // move handle
       setHandle((percent / 100) * rect.width);
-
-      // reveal from RIGHT using clip-path
       applyClip(percent);
     };
 
@@ -64,22 +63,27 @@ export function RevealSlider({ leftUrl, rightUrl }) {
     handle.current.addEventListener('mousedown', start);
     handle.current.addEventListener('touchstart', start);
 
-    // ⭐ start at 50%
+    // ⭐ directly set 50%
     const rect = box();
-    move(rect.left + rect.width / 2);
+    gsap.set(handle.current, { xPercent: -50, x: rect.width / 2 });
+    applyClip(50);
 
     return () => {
       handle.current?.removeEventListener('mousedown', start);
       handle.current?.removeEventListener('touchstart', start);
     };
-  }, []);
+  }, [appReady]);
 
   return (
-    <div
-      ref={container}
-      className={cn('slider-container overflow-hidden mx-auto my-8 ', 'relative h-max w-max')}>
+    <div ref={container} className={cn('slider-container  mx-auto my-8 ', 'relative h-max w-max')}>
       {/* always full */}
-      <Image src={leftUrl} alt='bag image' width={1920} height={1282} className='slider-img' />
+      <Image
+        src={leftUrl}
+        alt='bag image'
+        width={1920}
+        height={1282}
+        className='slider-img rounded-2xl'
+      />
 
       {/* clipped image */}
       <div
@@ -88,12 +92,24 @@ export function RevealSlider({ leftUrl, rightUrl }) {
         style={{
           clipPath: 'polygon(100% 0, 100% 100%, 100% 100%, 100% 0)', // all hidden
         }}>
-        <Image src={rightUrl} alt='bag image' width={1920} height={1282} className='slider-img' />
+        <Image
+          src={rightUrl}
+          alt='bag image'
+          width={1920}
+          height={1282}
+          className='slider-img rounded-2xl'
+        />
       </div>
 
       {/* handle */}
-      <div ref={handle} className='handle'>
-        <button className='p-5 rounded-[50%] bg-white text-zinc-800 '>
+      <div
+        ref={handle}
+        className={cn(
+          'flex items-center justify-center',
+          'w-1 absolute top-0 bottom-0 ',
+          'bg-white cursor-grab pointer-events-auto'
+        )}>
+        <button className='!p-2 rounded-[50%] bg-white text-zinc-800 cursor-grab  '>
           <ChevronsLeftRight size={20} />
         </button>
       </div>

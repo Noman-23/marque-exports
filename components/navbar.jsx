@@ -15,18 +15,24 @@ export function Navbar() {
         </Link>
         <ul className='flex items-center gap-8 font-raleway mix-blend-difference text-white'>
           <li>
-            <Link className='' href={'/about'}>
+            <Link className='animated-link' href={'/about'}>
               About
             </Link>
           </li>
           <li>
-            <Link href={'/products'}>Products</Link>
+            <Link className='animated-link' href={'/products'}>
+              Products
+            </Link>
           </li>
           <li>
-            <Link href={'/faq'}>FAQ</Link>
+            <Link className='animated-link' href={'/faq'}>
+              FAQ
+            </Link>
           </li>
           <li>
-            <Link href={'/contact-us'}>Contact Us</Link>
+            <Link className='animated-link' href={'/contact-us'}>
+              Contact Us
+            </Link>
           </li>
         </ul>
       </nav>

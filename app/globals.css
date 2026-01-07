@@ -75,23 +75,26 @@ p {
   user-select: none;
 }
 
-.handle {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: #fff;
-  cursor: grab;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: auto;
+
+
+.animated-link {
+  position: relative;
 }
 
-.handle button {
-  background: hsl(0, 0%, 90%);
-  color: hsl(0, 0%, 4%);
-  cursor: grab;
-  padding: 4px;
+.animated-link::after {
+  content: "";
+  height: 1px;
+  background: currentColor;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -.25em;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.8s cubic-bezier(0.11, 0.82, 0.39, 0.92);
+}
 
+.animated-link:hover::after {
+  transform-origin: left;
+  transform: scaleX(1);
 }

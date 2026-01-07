@@ -2,6 +2,7 @@ import { Raleway, Shrikhand } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/util/cn';
 import { Navbar } from '@/components/navbar';
+import { AppLoader } from '@/context/app-loader-ctx';
 
 const shrikhand = Shrikhand({
   variable: '--font-shrikhand',
@@ -23,8 +24,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang='en'>
       <body className={cn(`${shrikhand.variable} ${raleway.variable} antialiased`, 'bg-zinc-50')}>
-        <Navbar />
-        <main className=''>{children}</main>
+        <AppLoader>
+          <Navbar />
+          <main className=''>{children}</main>
+        </AppLoader>
       </body>
     </html>
   );

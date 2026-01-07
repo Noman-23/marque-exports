@@ -1,0 +1,59 @@
+'use client';
+import { SplashScreen } from '@/components/splash-screen';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { useState, useRef, createContext, useContext } from 'react';
+
+export const AppReadyContext = createContext(false);
+
+export function AppLoader({ children }) {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <AppReadyContext.Provider value={loaded}>
+      {!loaded && (
+        <>
+          <SplashScreen onFinish={() => setLoaded(true)} />
+          <InitialPage />
+        </>
+      )}
+
+      {children}
+    </AppReadyContext.Provider>
+  );
+}
+
+export const useAppReadyCtx = () => {
+  const context = useContext(AppReadyContext);
+
+  if (context === undefined) {
+    throw new Error('useAppReadyCtx must be used inside AppLoader');
+  }
+
+  return context;
+};
+
+function InitialPage() {
+  const ref = useRef();
+  useGSAP(() => {
+    gsap.to(ref.current, {
+      y: '-100%',
+      duration: 0.75,
+      delay: 3,
+      ease: 'power2.inOut',
+    });
+  }, []);
+  return (
+    <div
+      ref={ref}
+      initial={{ y: '0%' }}
+      animate={{ y: '-100%' }}
+      transition={{
+        duration: 0.75,
+        ease: [0.76, 0, 0.24, 1],
+        delay: 3,
+      }}
+      className='fixed inset-0 bg-neutral-400 z-40'
+    />
+  );
+}

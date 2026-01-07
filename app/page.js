@@ -10,6 +10,7 @@ export default function Home() {
       <section className=' bg-zinc-50 flex items-center justify-center  '>
         <RevealSlider leftUrl={'/bag-1.jpg'} rightUrl={'/bag-3.jpg'} />
       </section>
+      <section className='h-screen'></section>
     </>
   );
 }

@@ -1,0 +1,121 @@
+'use client';
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+
+const images = ['/bag-1.jpg', '/bag-2.jpg', '/bag-3.jpg'];
+
+export function HeroSection() {
+  const videoRef = useRef(null);
+  const baseImg = useRef(null);
+  const revealWrap = useRef(null);
+  const revealImg = useRef(null);
+
+  useGSAP(() => {
+    let index = 0;
+
+    const applyClip = (percent) => {
+      revealWrap.current.style.clipPath = `
+        polygon(
+          100% 0,
+          100% 100%,
+          ${percent}% 100%,
+          ${percent}% 0
+        )
+      `;
+    };
+
+    // hide reveal layer initially
+    applyClip(100);
+
+    const tl = gsap.timeline();
+
+    /* -------------------------
+      VIDEO PLAY PHASE
+    -------------------------- */
+    tl.call(() => {
+      videoRef.current.play();
+    });
+
+    // wait for video duration (or fixed time)
+    tl.to({}, { duration: 6, delay: 3 }); //  adjust to video length
+
+    /* -------------------------
+      VIDEO STOP + FADE
+    -------------------------- */
+    tl.to(videoRef.current, {
+      y: '-100%',
+      duration: 1.2,
+      ease: 'power2.out',
+      onComplete: () => {
+        videoRef.current.pause();
+        videoRef.current.currentTime = 0;
+      },
+    });
+
+    /* -------------------------
+      IMAGE SLIDER LOOP
+    -------------------------- */
+    tl.add(() => {
+      const sliderTL = gsap.timeline({ repeat: -1, repeatDelay: 4 });
+
+      sliderTL.call(() => {
+        const nextIndex = (index + 1) % images.length;
+
+        revealImg.current.src = images[nextIndex];
+        applyClip(100);
+
+        gsap.to(
+          { p: 100 },
+          {
+            p: 0,
+            duration: 1.2,
+            ease: 'power2.inOut',
+            onUpdate() {
+              applyClip(this.targets()[0].p);
+            },
+            onComplete() {
+              baseImg.current.src = images[nextIndex];
+              index = nextIndex;
+              applyClip(100);
+            },
+          }
+        );
+      });
+    });
+
+    return () => tl.kill();
+  }, []);
+
+  return (
+    <section className='relative min-h-[50vh] max-h-screen aspect-video  w-screen  bg-black'>
+      {/* VIDEO */}
+      <video
+        ref={videoRef}
+        className='absolute inset-0 w-full h-full object-cover  z-30'
+        muted
+        playsInline
+        preload='auto'>
+        <source src='/hero.mp4' type='video/mp4' />
+      </video>
+
+      {/* BASE IMAGE */}
+      <img
+        ref={baseImg}
+        src={images[0]}
+        className='absolute inset-0 w-full h-full object-cover  z-10'
+        alt='hero'
+      />
+
+      {/* REVEAL IMAGE */}
+      <div
+        ref={revealWrap}
+        className='absolute inset-0 w-full h-full z-20'
+        style={{
+          clipPath: 'polygon(100% 0,100% 100%,100% 100%,100% 0)',
+        }}>
+        <img ref={revealImg} src={images[1]} className='w-full h-full object-cover ' alt='hero' />
+      </div>
+    </section>
+  );
+}

@@ -83,7 +83,7 @@ p {
 
 .animated-link::after {
   content: "";
-  height: 1px;
+  height: 2px;
   background: currentColor;
   position: absolute;
   left: 0;

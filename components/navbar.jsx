@@ -25,7 +25,7 @@ export function Navbar() {
         <ul className='flex items-center gap-8 font-raleway   text-white'>
           <li>
             <Link className='animated-link' href={'/about'}>
-              About
+              About Us
             </Link>
           </li>
           <li>
@@ -34,10 +34,25 @@ export function Navbar() {
             </Link>
           </li>
           <li>
+            <Link className='animated-link' href={'/corporate-gifting'}>
+              Corporate Gifting
+            </Link>
+          </li>
+          <li>
+            <Link className='animated-link' href={'/shop'}>
+              Shop by Material
+            </Link>
+          </li>
+          <li>
+            <Link className='animated-link' href={'/white-labelling'}>
+              White Labelling
+            </Link>
+          </li>
+          {/* <li>
             <Link className='animated-link' href={'/faq'}>
               FAQ
             </Link>
-          </li>
+          </li> */}
           <li>
             <Link className='animated-link' href={'/contact-us'}>
               Contact Us

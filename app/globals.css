@@ -11,7 +11,7 @@
 :root {
   --background: hsl(0, 0%, 100%);
   --foreground: hsl(0, 0%, 9%);
-  --brand: hsl(84, 38%, 28%);
+  --brand: hsl(83, 42%, 20%);
 }
 
 @theme inline {
@@ -37,8 +37,6 @@ body {
 }
 
 body {
-  /* background: hsl(0, 0%, 93%); */
-  /* color: var(--foreground); */
   font-family: var(--font-raleway), Arial, Helvetica, sans-serif;
 
 }
@@ -75,8 +73,6 @@ p {
   user-select: none;
 }
 
-
-
 .animated-link {
   position: relative;
 }
@@ -97,4 +93,33 @@ p {
 .animated-link:hover::after {
   transform-origin: left;
   transform: scaleX(1);
+}
+
+.marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__track {
+  display: flex;
+  width: 100%;
+  animation: marquee 10s linear infinite;
+}
+
+.marquee__track>* {
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }

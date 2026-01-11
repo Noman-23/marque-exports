@@ -8,7 +8,7 @@ export default function Home() {
         <HeroSection />
       </section>
       <section className=' bg-zinc-50 flex items-center justify-center  '>
-        <RevealSlider leftUrl={'/bag-1.jpg'} rightUrl={'/bag-3.jpg'} />
+        <RevealSlider leftUrl={'/model-bag-1.png'} rightUrl={'/model-bag-2.png'} />
       </section>
       <section className='h-screen'></section>
     </>

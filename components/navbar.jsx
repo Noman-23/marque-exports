@@ -38,7 +38,7 @@ export function Navbar() {
               Corporate Gifting
             </Link>
           </li>
-          <li>
+          {/* <li>
             <Link className='animated-link' href={'/shop'}>
               Shop by Material
             </Link>
@@ -47,7 +47,7 @@ export function Navbar() {
             <Link className='animated-link' href={'/white-labelling'}>
               White Labelling
             </Link>
-          </li>
+          </li> */}
           {/* <li>
             <Link className='animated-link' href={'/faq'}>
               FAQ

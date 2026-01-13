@@ -11,7 +11,34 @@
 :root {
   --background: hsl(0, 0%, 100%);
   --foreground: hsl(0, 0%, 9%);
-  --brand: hsl(83, 42%, 20%);
+  --brand: hsl(83, 42%, 22%);
+  /* white */
+  --white-100: hsl(0, 0%, 96%);
+  --white-75: hsl(0, 0%, 92%);
+  --white-50: hsl(0, 0%, 88%);
+  --white-25: hsl(0, 0%, 84%);
+  /* white */
+
+  /* black */
+  --black-100: hsl(0, 0%, 3%);
+  --black-75: hsl(0, 0%, 6%);
+  --black-50: hsl(0, 0%, 9%);
+  --black-25: hsl(0, 0%, 12%);
+  /* black */
+
+  /* muted */
+  --muted-100: hsl(0, 0%, 20%);
+  --muted-90: hsl(0, 0%, 24%);
+  --muted-80: hsl(0, 0%, 28%);
+  --muted-70: hsl(0, 0%, 32%);
+  --muted-60: hsl(0, 0%, 36%);
+  --muted-50: hsl(0, 0%, 42%);
+  --muted-40: hsl(0, 0%, 48%);
+  --muted-30: hsl(0, 0%, 56%);
+  --muted-20: hsl(0, 0%, 62%);
+  --muted-10: hsl(0, 0%, 68%);
+  /* muted */
+
 }
 
 @theme inline {
@@ -20,6 +47,7 @@
   --color-brand: var(--brand);
   --font-shrikhand: var(--font-shrikhand);
   --font-raleway: var(--font-raleway);
+  --font-josefin: var(--font-josefin);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -38,6 +66,7 @@ body {
 
 body {
   font-family: var(--font-raleway), Arial, Helvetica, sans-serif;
+  /* font-family: var(--font-josefin), Arial, Helvetica, sans-serif; */
 
 }
 
@@ -60,6 +89,12 @@ p {
   margin: 0;
 } */
 
+.conatainer {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
 
 .slider-container {
   user-select: none;
@@ -75,11 +110,12 @@ p {
 
 .animated-link {
   position: relative;
+  font-weight: 400;
 }
 
 .animated-link::after {
   content: "";
-  height: 2px;
+  height: 1px;
   background: currentColor;
   position: absolute;
   left: 0;
@@ -93,33 +129,4 @@ p {
 .animated-link:hover::after {
   transform-origin: left;
   transform: scaleX(1);
-}
-
-.marquee {
-  overflow: hidden;
-  width: 100%;
-}
-
-.marquee:hover .marquee__track {
-  animation-play-state: paused;
-}
-
-.marquee__track {
-  display: flex;
-  width: 100%;
-  animation: marquee 10s linear infinite;
-}
-
-.marquee__track>* {
-  flex-shrink: 0;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0%);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
 }

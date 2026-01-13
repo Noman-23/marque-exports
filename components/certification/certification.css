@@ -1,0 +1,28 @@
+.marquee {
+  /* overflow: hidden; */
+  display: flex;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__track {
+  display: flex;
+  width: 100%;
+  animation: marquee 8s linear infinite;
+}
+
+.marquee__track>* {
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}

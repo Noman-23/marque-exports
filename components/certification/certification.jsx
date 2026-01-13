@@ -1,20 +1,19 @@
 import { cn } from '@/util/cn';
 import Image from 'next/image';
+import './certification.css';
 
 export function Certification() {
   return (
     <section className={cn('!py-8', 'marquee')}>
-      <div className='marquee__track flex items-center'>
-        <List />
-        <List />
-      </div>
+      <List />
+      <List />
     </section>
   );
 }
 
 function List() {
   return (
-    <>
+    <div className='marquee__track flex items-center'>
       <Circle>
         <Image
           src='/certificate/complaint.png'
@@ -60,7 +59,7 @@ function List() {
           alt='PETA Certified Vegan'
         />
       </Circle>
-    </>
+    </div>
   );
 }
 
@@ -69,7 +68,7 @@ function Circle({ children }) {
     <div
       className={cn(
         'flex items-center justify-center relative ',
-        'rounded-full w-64 aspect-square !p-6 !mx-4',
+        'rounded-full w-[clamp(8rem,6.4rem+8vw,16rem)] aspect-square !p-3 sm:!p-4 md:!p-6 !mx-4',
         'bg-white shadow-lg shadow-black/20'
       )}>
       {children}

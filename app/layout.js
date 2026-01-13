@@ -1,13 +1,19 @@
-import { Raleway, Shrikhand } from 'next/font/google';
+import { Josefin_Sans, Raleway, Shrikhand } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/util/cn';
 import { Navbar } from '@/components/navbar';
 import { AppLoader } from '@/context/app-loader-ctx';
+import { Footer } from '@/components/footer';
 
 const shrikhand = Shrikhand({
   variable: '--font-shrikhand',
   subsets: ['latin'],
   weight: '400',
+});
+
+const josefin = Josefin_Sans({
+  variable: '--font-josefin',
+  subsets: ['latin'],
 });
 
 const raleway = Raleway({
@@ -23,10 +29,15 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang='en'>
-      <body className={cn(`${shrikhand.variable} ${raleway.variable} antialiased`, 'bg-zinc-50')}>
+      <body
+        className={cn(
+          `${shrikhand.variable} ${raleway.variable} ${josefin.variable} antialiased`,
+          'bg-zinc-50'
+        )}>
         <AppLoader>
           <Navbar />
-          <main className=''>{children}</main>
+          <main>{children}</main>
+          <Footer />
         </AppLoader>
       </body>
     </html>

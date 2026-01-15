@@ -1,15 +1,14 @@
 'use client';
 
+import { Dot } from 'lucide-react';
 import { useState } from 'react';
 import { AccordionItem } from './ui/accordion/accordion';
-import { Dot } from 'lucide-react';
-import { SectionHeading } from './ui/headings/section-heading';
 
 const FAQS = [
   {
     title: 'What products do you export?',
     content: (
-      <div className='!py-1 !px-3 text-base leading-6'>
+      <div className='!py-1 !px-3 text-base leading-6 text-zinc-600'>
         <p>We export a wide range of vegan leather products including:</p>
         <ul>
           <li className='flex'>
@@ -36,7 +35,7 @@ const FAQS = [
   {
     title: 'What materials do you use for vegan leather?',
     content: (
-      <div className='!py-1 !px-3 text-base leading-6'>
+      <div className='!py-1 !px-3 text-base leading-6 text-zinc-600'>
         <p>We offer:</p>
         <ul>
           <li className='flex'>
@@ -62,7 +61,7 @@ const FAQS = [
   {
     title: 'Can I request custom designs or branding?',
     content: (
-      <div className='!py-1 !px-3 text-base leading-6'>
+      <div className='!py-1 !px-3 text-base leading-6 text-zinc-600'>
         <p>
           Absolutely! We offer customized designs, colors, textures, and private label branding to
           match your brand’s identity. Share your requirements and our team will work closely with
@@ -74,7 +73,7 @@ const FAQS = [
   {
     title: 'Is your vegan leather biodegradable?',
     content: (
-      <div className='!py-1 !px-3 text-base leading-6'>
+      <div className='!py-1 !px-3 text-base leading-6 text-zinc-600'>
         <p>
           Some of our plant-based and hybrid materials are partially biodegradable, such as cork,
           cactus, or pineapple leather. While PU-based leather is not fully biodegradable, we do
@@ -86,7 +85,7 @@ const FAQS = [
   {
     title: 'What quality checks do you perform?',
     content: (
-      <div className='!py-1 !px-3 text-base leading-6'>
+      <div className='!py-1 !px-3 text-base leading-6 text-zinc-600'>
         <p>All products go through a multi-step quality control process including: </p>
         <ul>
           <li className='flex'>
@@ -112,7 +111,7 @@ const FAQS = [
   {
     title: 'How durable is leather?',
     content: (
-      <div className='!py-1 !px-3 text-base leading-6'>
+      <div className='!py-1 !px-3 text-base leading-6 text-zinc-600'>
         <p>
           It is 100 percent natural, durable, and of uncompromising quality. It has been extensively
           tested to ensure that it meets the durability of animal leather and other synthetic
@@ -132,8 +131,7 @@ export function FAQSection() {
     setOpenIdx(updatedIndex);
   };
   return (
-    <section className='max-w-7xl !px-3 !mx-auto'>
-      <SectionHeading>Frequently Asked Questions</SectionHeading>
+    <section className='max-w-7xl !px-3 !mx-auto !mb-8'>
       {FAQS.map((el, i) => (
         <AccordionItem
           key={i}

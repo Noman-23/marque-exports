@@ -1,24 +1,18 @@
 'use client';
-import { useRef } from 'react';
-import gsap from 'gsap';
-import Image from 'next/image';
-import { useGSAP } from '@gsap/react';
-import { ChevronsLeftRight } from 'lucide-react';
 import { cn } from '@/util/cn';
-import { useAppReadyCtx } from '@/context/app-loader-ctx';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { ChevronsLeftRight } from 'lucide-react';
+import Image from 'next/image';
+import { useRef } from 'react';
 
 export function RevealSlider({ leftUrl, rightUrl }) {
   const container = useRef(null);
   const handle = useRef(null);
   const reveal = useRef(null);
-  const appReady = useAppReadyCtx();
 
   useGSAP(() => {
-    if (!appReady) return;
     const box = () => container.current.getBoundingClientRect();
-
-    const recta = box();
-    console.log('RECT WIDTH:', recta.width);
 
     const setHandle = gsap.quickSetter(handle.current, 'x', 'px');
     const setClip = gsap.quickSetter(reveal.current, 'clipPath');
@@ -64,25 +58,43 @@ export function RevealSlider({ leftUrl, rightUrl }) {
     handle.current.addEventListener('touchstart', start);
 
     // ⭐ directly set 50%
-    const rect = box();
-    gsap.set(handle.current, { xPercent: -50, x: rect.width / 2 });
-    applyClip(50);
+    const setCenter = () => {
+      const rect = box();
+      if (!rect.width) return;
+
+      gsap.set(handle.current, {
+        xPercent: -50,
+        x: rect.width / 2,
+      });
+
+      applyClip(50);
+    };
+
+    // 🔥 observe size changes
+    const ro = new ResizeObserver(setCenter);
+    ro.observe(container.current);
+
+    setCenter(); // initial try
 
     return () => {
+      ro.disconnect();
       handle.current?.removeEventListener('mousedown', start);
       handle.current?.removeEventListener('touchstart', start);
     };
-  }, [appReady]);
+  }, []);
 
   return (
-    <div ref={container} className={cn('slider-container  mx-auto my-8 ', 'relative h-max w-max')}>
+    <div
+      ref={container}
+      className={cn('slider-container  !mx-auto !my-8 ', 'relative h-max w-max')}>
       {/* always full */}
       <Image
         src={leftUrl}
         alt='bag image'
         width={1920}
         height={1282}
-        className='slider-img rounded-2xl'
+        className='slider-img '
+        draggable={false}
       />
 
       {/* clipped image */}
@@ -97,7 +109,8 @@ export function RevealSlider({ leftUrl, rightUrl }) {
           alt='bag image'
           width={1920}
           height={1282}
-          className='slider-img rounded-2xl'
+          className='slider-img '
+          draggable={false}
         />
       </div>
 

@@ -1,65 +1,32 @@
 import { cn } from '@/util/cn';
 import Image from 'next/image';
 import Link from 'next/link';
+import { NavLink } from './nav-link';
 
 export function Navbar() {
   return (
-    <>
-      <Link href={'/'}>
-        <span className='fixed top-2 left-2  z-[100]'>
-          <Image src={'/icon.svg'} alt='Marque Exports' className='' width={40} height={40} />
-        </span>
-      </Link>
+    <nav
+      className={cn(
+        'fixed  z-50 w-full !py-2 !px-4',
+        'flex justify-between',
+        'border-b border-zinc-50 bg-zinc-50/20 backdrop-blur-xs'
+      )}>
+      <Link href={'/'} className={cn(' flex  items-center gap-2  font-shrikhand')}>
+        <Image src={'/icon.svg'} alt='Marque Exports' className='' width={60} height={60} />
 
-      <nav
-        className={cn(
-          'fixed top-4  z-50 w-full',
-          'flex justify-between mix-blend-difference !px-8 '
-        )}>
-        <Link
-          href={'/'}
-          className={cn('font-shrikhand text-zinc-50 translate-x-6', ' flex flex-col items-end')}>
+        <div className={cn('uppercase text-zinc-900 ', 'flex flex-col items-end')}>
           <span className='text-lg leading-none'>Marque</span>
           <span className='text-xs leading-none '>Exports</span>
-        </Link>
-        <ul className='flex items-center gap-8 font-raleway   text-white'>
-          <li>
-            <Link className='animated-link' href={'/about'}>
-              About Us
-            </Link>
-          </li>
-          <li>
-            <Link className='animated-link' href={'/products'}>
-              Products
-            </Link>
-          </li>
-          <li>
-            <Link className='animated-link' href={'/corporate-gifting'}>
-              Corporate Gifting
-            </Link>
-          </li>
-          {/* <li>
-            <Link className='animated-link' href={'/shop'}>
-              Shop by Material
-            </Link>
-          </li>
-          <li>
-            <Link className='animated-link' href={'/white-labelling'}>
-              White Labelling
-            </Link>
-          </li> */}
-          {/* <li>
-            <Link className='animated-link' href={'/faq'}>
-              FAQ
-            </Link>
-          </li> */}
-          <li>
-            <Link className='animated-link' href={'/contact-us'}>
-              Contact Us
-            </Link>
-          </li>
-        </ul>
-      </nav>
-    </>
+        </div>
+      </Link>
+      <ul className='flex items-center gap-8  text-zinc-900'>
+        <NavLink href={'/about'}>About Us</NavLink>
+        <NavLink href={'/products'}>Products</NavLink>
+        <NavLink href={'/corporate-gifting'}>Corporate Gifting</NavLink>
+        <NavLink href={'/white-labelling'}>White Labelling</NavLink>
+        {/* <NavLink href={'/shop'}>Shop by Material</NavLink> */}
+        <NavLink href={'/contact-us'}>Contact Us</NavLink>
+      </ul>
+    </nav>
   );
 }

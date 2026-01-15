@@ -4,6 +4,8 @@ import { cn } from '@/util/cn';
 import { Navbar } from '@/components/navbar';
 import { AppLoader } from '@/context/app-loader-ctx';
 import { Footer } from '@/components/footer';
+import { Toaster } from 'react-hot-toast';
+import { ScrollSmootherProvider } from '@/context/scroll-smoother-ctx';
 
 const shrikhand = Shrikhand({
   variable: '--font-shrikhand',
@@ -32,13 +34,16 @@ export default function RootLayout({ children }) {
       <body
         className={cn(
           `${shrikhand.variable} ${raleway.variable} ${josefin.variable} antialiased`,
-          'bg-zinc-50'
+          'bg-zinc-50 min-h-screen  '
         )}>
         <AppLoader>
           <Navbar />
-          <main>{children}</main>
-          <Footer />
+          <ScrollSmootherProvider>
+            <main className='grow !mt-20 min-h-screen'>{children}</main>
+            <Footer />
+          </ScrollSmootherProvider>
         </AppLoader>
+        <Toaster position='bottom-right' />
       </body>
     </html>
   );

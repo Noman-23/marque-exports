@@ -2,18 +2,18 @@
 import { SplashScreen } from '@/components/splash-screen';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { useState, useRef, createContext, useContext } from 'react';
+import { useState, useRef, createContext, useContext, useEffect } from 'react';
 
 export const AppReadyContext = createContext(false);
 
 export function AppLoader({ children }) {
-  const [loaded, setLoaded] = useState(false);
+  const [ready, setReady] = useState(false);
 
   return (
-    <AppReadyContext.Provider value={loaded}>
-      {!loaded && (
+    <AppReadyContext.Provider value={ready}>
+      {!ready && (
         <>
-          <SplashScreen onFinish={() => setLoaded(true)} />
+          <SplashScreen onFinish={() => setReady(true)} />
           <InitialPage />
         </>
       )}

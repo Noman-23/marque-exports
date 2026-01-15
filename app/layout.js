@@ -1,13 +1,21 @@
-import { Raleway, Shrikhand } from 'next/font/google';
+import { Josefin_Sans, Raleway, Shrikhand } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/util/cn';
 import { Navbar } from '@/components/navbar';
 import { AppLoader } from '@/context/app-loader-ctx';
+import { Footer } from '@/components/footer';
+import { Toaster } from 'react-hot-toast';
+import { ScrollSmootherProvider } from '@/context/scroll-smoother-ctx';
 
 const shrikhand = Shrikhand({
   variable: '--font-shrikhand',
   subsets: ['latin'],
   weight: '400',
+});
+
+const josefin = Josefin_Sans({
+  variable: '--font-josefin',
+  subsets: ['latin'],
 });
 
 const raleway = Raleway({
@@ -23,11 +31,19 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang='en'>
-      <body className={cn(`${shrikhand.variable} ${raleway.variable} antialiased`, 'bg-zinc-50')}>
+      <body
+        className={cn(
+          `${shrikhand.variable} ${raleway.variable} ${josefin.variable} antialiased`,
+          'bg-zinc-50 min-h-screen  '
+        )}>
         <AppLoader>
           <Navbar />
-          <main className=''>{children}</main>
+          <ScrollSmootherProvider>
+            <main className='grow !mt-20 min-h-screen'>{children}</main>
+            <Footer />
+          </ScrollSmootherProvider>
         </AppLoader>
+        <Toaster position='bottom-right' />
       </body>
     </html>
   );

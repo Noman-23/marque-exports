@@ -1,16 +1,26 @@
-import HeroVideo from '@/components/hero-video';
+import { CertificateSection } from '@/components/certification/certification-1';
+import { FAQSection } from '@/components/faq-section';
+import { HeroSection } from '@/components/hero-section';
 import { RevealSlider } from '@/components/reveal-slide';
+import { SectionHeading } from '@/components/ui/headings/section-heading';
 
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <section className='!mb-8'>
-        <HeroVideo />
+      <section className='!mb-8 !-mt-20'>
+        <HeroSection />
       </section>
-      <section className=' bg-zinc-50 flex items-center justify-center  '>
-        <RevealSlider leftUrl={'/bag-1.jpg'} rightUrl={'/bag-3.jpg'} />
+      {/* <section className=' bg-brand-50 flex items-center justify-center  '> */}
+      <RevealSlider leftUrl={'/model-bag-1.png'} rightUrl={'/model-bag-2.png'} />
+      {/* </section> */}
+      <section className=''>
+        <SectionHeading>Our Certification</SectionHeading>
+        <CertificateSection />
       </section>
-      <section className='h-screen'></section>
+      <section className='  '>
+        <SectionHeading>Frequently Asked Questions</SectionHeading>
+        <FAQSection />
+      </section>
     </>
   );
 }

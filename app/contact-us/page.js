@@ -6,7 +6,11 @@ export default function ContactUsPage() {
   return (
     <section className={cn('conatainer  !px-2', 'flex  justify-center ')}>
       <section className={cn('grid md:grid-cols-2 gap-8 items-center', '!my-8')}>
-        <aside className='relative bg-zinc-900 h-100 md:h-160 md:max-h-[80vh]'>
+        <aside
+          className={cn(
+            'row-start-2 md:row-start-1',
+            'relative bg-zinc-900 h-100 md:h-160 md:max-h-[80vh]'
+          )}>
           <ScrollMap />
         </aside>
         <section className={cn('w-lg max-w-[96vw] md:max-w-[96%]', '!mx-auto !mb-12 md:!mb-0')}>

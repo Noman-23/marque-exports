@@ -25,7 +25,7 @@ export function ScrollSmootherProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    ScrollSmoother.get()?.scrollTo(0, false, 'center center');
+    ScrollSmoother.get()?.scrollTo(0, true, 'center center');
     ScrollTrigger.refresh();
   }, [pathname]);
 

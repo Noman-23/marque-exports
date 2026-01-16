@@ -84,48 +84,48 @@ export function RevealSlider({ leftUrl, rightUrl }) {
   }, []);
 
   return (
-    <div
-      ref={container}
-      className={cn('slider-container  !mx-auto !my-8 ', 'relative h-max w-max')}>
-      {/* always full */}
-      <Image
-        src={leftUrl}
-        alt='bag image'
-        width={1920}
-        height={1282}
-        className='slider-img '
-        draggable={false}
-      />
-
-      {/* clipped image */}
-      <div
-        ref={reveal}
-        className='absolute top-0 left-0 w-full h-full'
-        style={{
-          clipPath: 'polygon(100% 0, 100% 100%, 100% 100%, 100% 0)', // all hidden
-        }}>
+    <section className={cn('w-full max-w-7xl   ', '!mx-auto !my-8 !px-4 ')}>
+      <div ref={container} className={cn('select-none relative ', '  ')}>
+        {/* always full */}
         <Image
-          src={rightUrl}
+          src={leftUrl}
           alt='bag image'
-          width={1920}
-          height={1282}
+          width={1536}
+          height={1020}
           className='slider-img '
           draggable={false}
         />
-      </div>
 
-      {/* handle */}
-      <div
-        ref={handle}
-        className={cn(
-          'flex items-center justify-center',
-          'w-1 absolute top-0 bottom-0 ',
-          'bg-white cursor-grab pointer-events-auto'
-        )}>
-        <button className='!p-2 rounded-[50%] bg-white text-zinc-800 cursor-grab  '>
-          <ChevronsLeftRight size={20} />
-        </button>
+        {/* clipped image */}
+        <div
+          ref={reveal}
+          className='absolute top-0 left-0 w-full h-full'
+          style={{
+            clipPath: 'polygon(100% 0, 100% 100%, 100% 100%, 100% 0)', // all hidden
+          }}>
+          <Image
+            src={rightUrl}
+            alt='bag image'
+            width={1536}
+            height={1020}
+            className='slider-img '
+            draggable={false}
+          />
+        </div>
+
+        {/* handle */}
+        <div
+          ref={handle}
+          className={cn(
+            'flex items-center justify-center',
+            'w-1 absolute top-0 bottom-0 ',
+            'bg-zinc-50 cursor-grab pointer-events-auto'
+          )}>
+          <button className='!p-2 rounded-[50%] bg-white text-zinc-800 cursor-grab  '>
+            <ChevronsLeftRight size={20} />
+          </button>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

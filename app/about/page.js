@@ -6,59 +6,90 @@ import './about-us.css';
 import { Leaf, Lightbulb, Target } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { CounterStat } from '@/components/ui/counter-stat';
+import ContactNow from '@/components/contact-now';
 
 export default function AboutPage() {
   return (
     <section>
       <section className={cn('conatainer !max-w-6xl', 'min-h-screen  !px-2 ')}>
-        <Heading />
+        <section>
+          <h1 className='text-7xl md:text-9xl'>ABOUT</h1>
+          <section className='grid grid-cols-1 grid-rows-[100px_1fr_2fr]  xs:grid-cols-[170px_1fr] xs:grid-rows-2  md:grid-rows-1  md:grid-cols-[200px_1fr_240px] gap-2 md:gap-4 h-140 sm:h-100 md:h-80'>
+            <div className='flex flex-row xs:flex-col gap-4 justify-between'>
+              <div>
+                <h1 className='text-7xl md:text-9xl'>US</h1>
+                <p className='text-zinc-700 uppercase text-xs md:text-base'>
+                  based in nagpur, <br /> India
+                </p>
+              </div>
+              <p className='text-zinc-600 text-xs md:text-sm uppercase'>
+                eco-friendly <br />
+                vegan, plant-based <br /> cruelty free materials
+              </p>
+            </div>
+            <div className='relative '>
+              <Image
+                src={'/about/about-1.jpg'}
+                alt='about 1'
+                fill
+                className='object-bottom object-cover'
+              />
+            </div>
+            <div className='flex flex-col xs:flex-row  md:flex-col gap-4 xs:col-span-2 md:col-span-1'>
+              <div className='relative w-full  grow '>
+                <Image src={'/about/about-2.png'} alt='about 2' fill className='object-cover' />
+              </div>
+              <div className='text-justify text-sm'>
+                <p>
+                  Marque Exports is a trusted merchant exporter committed to sourcing and delivering
+                  high-quality vegan leather products.
+                </p>
+                <p>
+                  We partner with certified manufacturers to offer sustainable alternatives to
+                  traditional leather for the global conscious consumer.
+                </p>
+              </div>
+            </div>
+          </section>
+        </section>
+        {/* <Heading /> */}
         <CardsSection />
 
-        <section className={cn('h-screen !py-8 !mx-auto  ', '  grid grid-cols-1  md:grid-cols-2 ')}>
+        <section
+          className={cn(
+            'h-[80vh] !py-8 !mx-auto  ',
+            '  grid grid-cols-1 grid-rows-3  md:grid-cols-2 md:grid-rows-1 '
+          )}>
           <ScrollImage
-            className='bg-zinc-100 '
+            className='bg-zinc-100 row-span-2'
             src='/accessory-1.jpg'
             alt='Accessories'
             start='top 35%'
           />
           <ImageCardText line1='The crafting furniture' line2='house Decoration' />
         </section>
-        <section className={cn('h-screen !py-8 !mx-auto', 'grid grid-cols-1 md:grid-cols-2')}>
+        <section
+          className={cn(
+            'h-[80vh] !py-8 !mx-auto',
+            '  grid grid-cols-1 grid-rows-3  md:grid-cols-2 md:grid-rows-1'
+          )}>
           <ImageCardText
-            className=' row-start-2 md:row-start-1 '
+            className=' row-start-3 md:row-start-1 '
             line1='recycle rubbish crafting'
             line2='Fashion Apparel'
           />
-          <ScrollImage className='bg-zinc-100  ' src='/store.jpg' alt='Store' start='top 35%' />
+          <ScrollImage
+            className='bg-zinc-100 row-span-2  '
+            src='/store.jpg'
+            alt='Store'
+            start='top 35%'
+          />
         </section>
         <CreativeSection />
       </section>
       <CounterSection />
-
-      <section
-        className={cn(
-          'container !max-w-6xl',
-          '!my-20 !mx-auto !px-2 xl:!px-0',
-          'flex justify-between gap-8 sm:gap-4 items-center flex-wrap '
-        )}>
-        <div className='text-brand-500 uppercase font-josefin'>
-          <h4 className={cn('text-[clamp(1.5rem,1.4rem+1.2vw,2.5rem)]', ' font-semibold !mb-1 ')}>
-            Found Something Interesting?
-          </h4>
-          <h5 className={cn('text-[clamp(1rem,0.7rem+1.4vw,2rem)] font-josefin')}>
-            WE CAN MAKE ANYTHING YOU CAN IMAGINE!
-          </h5>
-        </div>
-        <Link href='/contact-us'>
-          <span
-            className={cn(
-              'bg-brand-500 hover:bg-brand-700 text-zinc-50',
-              '!px-6 !py-3 text-xl font-semibold transition-colors'
-            )}>
-            Contact Us Now
-          </span>
-        </Link>
-      </section>
+      <ContactNow />
     </section>
   );
 }
@@ -70,7 +101,7 @@ function Heading() {
         'text-[clamp(1.5rem,1.2143rem+1.4286vw,2.5rem)] !mb-4',
         'uppercase font-josefin text-center text-zinc-950'
       )}>
-      About Us
+      Where Style Meets <br /> Compassion
     </h2>
   );
 }
@@ -187,8 +218,12 @@ function CounterSection() {
         fill
         className='object-bottom object-cover brightness-75 z-[-1] '
       />
-      <div>
-        <h5 className='text-7xl leading-none sm:text-8xl'>250</h5>
+      <CounterStat value={250} suffix='+' label='projects' />
+      <CounterStat value={18} label='divisions' />
+      <CounterStat value={173} suffix='+' label='new design' />
+
+      {/* <div>
+        <h5 className='text-7xl leading-none sm:text-8xl'>250+</h5>
         <p className='text-base leading-none sm:text-xl'>projects</p>
       </div>
       <div>
@@ -196,9 +231,9 @@ function CounterSection() {
         <p className='text-base leading-none sm:text-xl'>divisions</p>
       </div>
       <div>
-        <h5 className='text-7xl leading-none sm:text-8xl'>173</h5>
+        <h5 className='text-7xl leading-none sm:text-8xl'>173+</h5>
         <p className='text-base leading-none sm:text-xl'>new design</p>
-      </div>
+      </div> */}
     </section>
   );
 }

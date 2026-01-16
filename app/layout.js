@@ -1,7 +1,7 @@
 import { Josefin_Sans, Raleway, Shrikhand } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/util/cn';
-import { Navbar } from '@/components/navbar';
+import { Navbar } from '@/components/navbar/navbar';
 import { AppLoader } from '@/context/app-loader-ctx';
 import { Footer } from '@/components/footer';
 import { Toaster } from 'react-hot-toast';

@@ -11,12 +11,14 @@ export function AppLoader({ children }) {
 
   return (
     <AppReadyContext.Provider value={ready}>
-      {!ready && (
+      {/* {!ready && (
         <>
           <SplashScreen onFinish={() => setReady(true)} />
           <InitialPage />
         </>
-      )}
+      )} */}
+      <SplashScreen onFinish={() => setReady(true)} />
+      <InitialPage />
 
       {children}
     </AppReadyContext.Provider>

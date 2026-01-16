@@ -44,7 +44,7 @@ export function HeroSection() {
       VIDEO STOP + FADE
     -------------------------- */
     tl.to(videoRef.current, {
-      y: '-100%',
+      y: '-150%',
       duration: 1.2,
       ease: 'power2.out',
       onComplete: () => {
@@ -88,7 +88,7 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className='relative min-h-[50vh] max-h-screen aspect-video  w-screen  bg-black'>
+    <section className='relative min-h-[50vh] max-h-[calc(100vh-100px)] aspect-video  w-screen  bg-black'>
       {/* VIDEO */}
       <video
         ref={videoRef}

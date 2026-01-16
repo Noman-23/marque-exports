@@ -8,7 +8,7 @@ import { SectionHeading } from '@/components/ui/headings/section-heading';
 export default function HomePage() {
   return (
     <>
-      <section className='!mb-8 !mt-10'>
+      <section className='!mb-8 '>
         <HeroSection />
       </section>
       {/* <section className=' bg-brand-50 flex items-center justify-center  '> */}

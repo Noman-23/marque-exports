@@ -42,7 +42,7 @@ export function HeroSection() {
     });
 
     // wait for video duration (or fixed time)
-    tl.to({}, { duration: 7, delay: 3 }); //  adjust to video length
+    tl.to({}, { duration: 8, delay: 3 }); //  adjust to video length
 
     /* -------------------------
       VIDEO STOP + FADE

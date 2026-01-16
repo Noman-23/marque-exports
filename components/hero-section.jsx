@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { useAppReadyCtx } from '@/context/app-loader-ctx';
 
 const images = ['/bag-1.jpg', '/bag-2.jpg', '/bag-3.jpg'];
 
@@ -10,8 +11,11 @@ export function HeroSection() {
   const baseImg = useRef(null);
   const revealWrap = useRef(null);
   const revealImg = useRef(null);
+  const isAppReady = useAppReadyCtx();
 
   useGSAP(() => {
+    if (!isAppReady) return;
+
     let index = 0;
 
     const applyClip = (percent) => {
@@ -38,7 +42,7 @@ export function HeroSection() {
     });
 
     // wait for video duration (or fixed time)
-    tl.to({}, { duration: 6, delay: 3 }); //  adjust to video length
+    tl.to({}, { duration: 8, delay: 3 }); //  adjust to video length
 
     /* -------------------------
       VIDEO STOP + FADE
@@ -85,7 +89,7 @@ export function HeroSection() {
     });
 
     return () => tl.kill();
-  }, []);
+  }, [isAppReady]);
 
   return (
     <section className='relative min-h-[50vh] max-h-[calc(100vh-100px)] aspect-video  w-screen  bg-black'>

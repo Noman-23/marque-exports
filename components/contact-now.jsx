@@ -1,5 +1,6 @@
 import { cn } from '@/util/cn';
 import Link from 'next/link';
+import { LinkCta } from './ui/buttons/link-cta';
 
 export default function ContactNow() {
   return (
@@ -17,15 +18,7 @@ export default function ContactNow() {
           WE CAN MAKE ANYTHING YOU CAN IMAGINE!
         </h5>
       </div>
-      <Link href='/contact-us'>
-        <span
-          className={cn(
-            'bg-brand-500 hover:bg-brand-700 text-zinc-50',
-            '!px-6 !py-3 text-xl font-semibold transition-colors'
-          )}>
-          Contact Us Now
-        </span>
-      </Link>
+      <LinkCta href='/contact-us'>Contact Us Now</LinkCta>
     </section>
   );
 }

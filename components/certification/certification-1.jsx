@@ -9,6 +9,7 @@ import peta from '@/assets/certificate/peta.png';
 import Image from 'next/image';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+import { SectionHeading } from '../ui/headings/section-heading';
 
 const ICONS = [global, iso, usda, reach, peta];
 
@@ -65,16 +66,20 @@ export function CertificateSection() {
   );
 
   return (
-    <section
-      style={{
-        maskImage:
-          'linear-gradient(to right, transparent 0%, #000 25% ,#000 75% ,transparent 100%)',
-      }}
-      className={cn('max-w-360  w-full !mx-auto  !mb-8 select-none overflow-hidden')}>
-      <div ref={movingContainer} className='flex w-fit'>
-        {list}
-        {list}
-      </div>
-    </section>
+    <>
+      <SectionHeading>Our Certification</SectionHeading>
+
+      <section
+        style={{
+          maskImage:
+            'linear-gradient(to right, transparent 0%, #000 25% ,#000 75% ,transparent 100%)',
+        }}
+        className={cn('max-w-360  w-full !mx-auto  !mb-8 select-none overflow-hidden')}>
+        <div ref={movingContainer} className='flex w-fit'>
+          {list}
+          {list}
+        </div>
+      </section>
+    </>
   );
 }

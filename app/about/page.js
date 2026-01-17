@@ -12,47 +12,8 @@ import ContactNow from '@/components/contact-now';
 export default function AboutPage() {
   return (
     <section>
-      <section className={cn('conatainer !max-w-6xl', 'min-h-screen  !px-2 ')}>
-        <section>
-          <h1 className='text-7xl md:text-9xl'>ABOUT</h1>
-          <section className='grid grid-cols-1 grid-rows-[100px_1fr_2fr]  xs:grid-cols-[170px_1fr] xs:grid-rows-2  md:grid-rows-1  md:grid-cols-[200px_1fr_240px] gap-2 md:gap-4 h-140 sm:h-100 md:h-80'>
-            <div className='flex flex-row xs:flex-col gap-4 justify-between'>
-              <div>
-                <h1 className='text-7xl md:text-9xl'>US</h1>
-                <p className='text-zinc-700 uppercase text-xs md:text-base'>
-                  based in nagpur, <br /> India
-                </p>
-              </div>
-              <p className='text-zinc-600 text-xs md:text-sm uppercase'>
-                eco-friendly <br />
-                vegan, plant-based <br /> cruelty free materials
-              </p>
-            </div>
-            <div className='relative '>
-              <Image
-                src={'/about/about-1.jpg'}
-                alt='about 1'
-                fill
-                className='object-bottom object-cover'
-              />
-            </div>
-            <div className='flex flex-col xs:flex-row  md:flex-col gap-4 xs:col-span-2 md:col-span-1'>
-              <div className='relative w-full  grow '>
-                <Image src={'/about/about-2.png'} alt='about 2' fill className='object-cover' />
-              </div>
-              <div className='text-justify text-sm'>
-                <p>
-                  Marque Exports is a trusted merchant exporter committed to sourcing and delivering
-                  high-quality vegan leather products.
-                </p>
-                <p>
-                  We partner with certified manufacturers to offer sustainable alternatives to
-                  traditional leather for the global conscious consumer.
-                </p>
-              </div>
-            </div>
-          </section>
-        </section>
+      <section className={cn('section-container !max-w-6xl', 'min-h-screen  !px-2 ')}>
+        <AboutHeader />
         {/* <Heading /> */}
         <CardsSection />
 
@@ -63,13 +24,13 @@ export default function AboutPage() {
           )}>
           <ScrollImage
             className='bg-zinc-100 row-span-2'
-            src='/accessory-1.jpg'
-            alt='Accessories'
+            src='/store.jpg'
+            alt='Store'
             start='top 35%'
           />
-          <ImageCardText line1='The crafting furniture' line2='house Decoration' />
+          <ImageCardText line1='recycle rubbish crafting' line2='Fashion Apparel' />
         </section>
-        <section
+        {/* <section
           className={cn(
             'h-[80vh] !py-8 !mx-auto',
             '  grid grid-cols-1 grid-rows-3  md:grid-cols-2 md:grid-rows-1'
@@ -85,12 +46,57 @@ export default function AboutPage() {
             alt='Store'
             start='top 35%'
           />
-        </section>
+        </section> */}
         <CreativeSection />
       </section>
       <CounterSection />
       <ContactNow />
     </section>
+  );
+}
+
+function AboutHeader() {
+  return (
+    <header>
+      <h2 className='text-7xl md:text-9xl'>ABOUT</h2>
+      <section className='grid grid-cols-1 grid-rows-[100px_1fr_2fr]  xs:grid-cols-[170px_1fr] xs:grid-rows-2  md:grid-rows-1  md:grid-cols-[200px_1fr_240px] gap-2 md:gap-4 h-140 sm:h-100 md:h-80'>
+        <div className='flex flex-row xs:flex-col gap-4 justify-between'>
+          <div>
+            <h2 className='text-7xl md:text-9xl'>US</h2>
+            <p className='text-zinc-700 uppercase text-xs md:text-base'>
+              based in nagpur, <br /> India
+            </p>
+          </div>
+          <p className='text-zinc-600 text-xs md:text-sm uppercase'>
+            eco-friendly <br />
+            vegan, plant-based <br /> cruelty free materials
+          </p>
+        </div>
+        <div className='relative '>
+          <Image
+            src={'/about/about-1.jpg'}
+            alt='about 1'
+            fill
+            className='object-bottom object-cover'
+          />
+        </div>
+        <div className='flex flex-col xs:flex-row  md:flex-col gap-4 xs:col-span-2 md:col-span-1'>
+          <div className='relative w-full  grow '>
+            <Image src={'/about/about-2.png'} alt='about 2' fill className='object-cover' />
+          </div>
+          <div className='text-justify text-sm'>
+            <p>
+              Marque Exports is a trusted merchant exporter committed to sourcing and delivering
+              high-quality vegan leather products.
+            </p>
+            <p>
+              We partner with certified manufacturers to offer sustainable alternatives to
+              traditional leather for the global conscious consumer.
+            </p>
+          </div>
+        </div>
+      </section>
+    </header>
   );
 }
 

@@ -9,6 +9,14 @@ export const AppReadyContext = createContext(false);
 export function AppLoader({ children }) {
   const [ready, setReady] = useState(false);
 
+  // useEffect(() => {
+  //   if (!ready) {
+  //     console.log('not ready');
+  //     document.body.style.overflowY = 'hidden';
+  //     document.body.style.height = '100vh';
+  //   }
+  // }, [ready]);
+
   return (
     <AppReadyContext.Provider value={ready}>
       {/* {!ready && (

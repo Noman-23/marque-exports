@@ -4,7 +4,7 @@ import { cn } from '@/util/cn';
 
 export default function ContactUsPage() {
   return (
-    <section className={cn('conatainer  !px-2', 'flex  justify-center ')}>
+    <section className={cn('section-container  !px-2', 'flex  justify-center ')}>
       <section className={cn('grid md:grid-cols-2 gap-8 items-center', '!my-8')}>
         <aside
           className={cn(

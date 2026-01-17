@@ -3,6 +3,11 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { useAppReadyCtx } from '@/context/app-loader-ctx';
+import { cn } from '@/util/cn';
+import { ChevronDown } from 'lucide-react';
+import { ScrollSmoother } from 'gsap/all';
+
+gsap.registerPlugin(ScrollSmoother);
 
 const images = ['/bag-1.jpg', '/bag-2.jpg', '/bag-3.jpg'];
 
@@ -91,8 +96,28 @@ export function HeroSection() {
     return () => tl.kill();
   }, [isAppReady]);
 
+  const handleScrollDown = () => {
+    const smoother = ScrollSmoother.get();
+    smoother?.scrollTo('#category', true, '60% center');
+  };
+
   return (
-    <section className='relative min-h-[50vh] max-h-[calc(100vh-100px)] aspect-video  w-screen  bg-black'>
+    <section
+      className={cn(
+        'min-h-[50vh] max-h-screen aspect-video  w-screen',
+        'relative   bg-zinc-900  '
+      )}>
+      <button
+        onClick={handleScrollDown}
+        className={cn(
+          'absolute bottom-0 left-1/2 -translate-x-1/2 z-50 ',
+          'text-sm md:text-base lg:text-xl text-zinc-50  ',
+          'flex flex-col items-center cursor-pointer'
+        )}>
+        Scroll Down
+        <ChevronDown />
+      </button>
+
       {/* VIDEO */}
       <video
         ref={videoRef}
@@ -107,14 +132,14 @@ export function HeroSection() {
       <img
         ref={baseImg}
         src={images[0]}
-        className='absolute inset-0 w-full h-full object-cover  z-10'
+        className='absolute inset-0 w-full h-full object-cover  z-10 brightness-75'
         alt='hero'
       />
 
       {/* REVEAL IMAGE */}
       <div
         ref={revealWrap}
-        className='absolute inset-0 w-full h-full z-20'
+        className='absolute inset-0 w-full h-full z-20 brightness-75'
         style={{
           clipPath: 'polygon(100% 0,100% 100%,100% 100%,100% 0)',
         }}>

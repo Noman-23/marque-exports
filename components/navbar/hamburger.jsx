@@ -1,10 +1,20 @@
 'use client';
 import { cn } from '@/util/cn';
 import { NavLink } from './nav-link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export function Hamburger() {
   const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    if (active) {
+      document.body.style.overflowY = 'hidden';
+      document.body.style.height = '100vh';
+    } else {
+      document.body.style.overflowY = 'auto';
+      document.body.style.height = 'unset';
+    }
+  }, [active]);
 
   return (
     <section className={cn('md:hidden')}>
@@ -13,7 +23,7 @@ export function Hamburger() {
       <aside
         className={cn(
           'mobile-sidebar',
-          'fixed left-0 top-0 h-screen w-screen',
+          'fixed left-0 top-0 h-dvh w-screen',
           'bg-zinc-950 text-zinc-50 !pt-3 !px-1',
           'flex flex-col',
           active ? 'open' : 'close'

@@ -3,6 +3,7 @@
 import { Dot } from 'lucide-react';
 import { useState } from 'react';
 import { AccordionItem } from './ui/accordion/accordion';
+import { SectionHeading } from './ui/headings/section-heading';
 
 const FAQS = [
   {
@@ -132,6 +133,8 @@ export function FAQSection() {
   };
   return (
     <section className='max-w-7xl !px-3 !mx-auto !mb-8'>
+      <SectionHeading>Frequently Asked Questions</SectionHeading>
+
       {FAQS.map((el, i) => (
         <AccordionItem
           key={i}

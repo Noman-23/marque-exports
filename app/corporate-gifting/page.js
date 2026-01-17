@@ -39,8 +39,8 @@ export default function CorporateGiftingPage() {
             More Than Just a Gift
           </h2>
           <p className="text-lg md:text-xl text-zinc-600 leading-relaxed font-raleway">
-            Corporate gifting is an opportunity to strengthen bonds, express gratitude, and reflect your company's values. 
-            At Marque Exports, we combine sustainable craftsmanship with modern design to create gifts that tell a story. 
+            Corporate gifting is an opportunity to strengthen bonds, express gratitude, and reflect your company's values.
+            At Marque Exports, we combine sustainable craftsmanship with modern design to create gifts that tell a story.
             Whether for employees, clients, or partners, our products stand for quality, care, and consciousness.
           </p>
         </div>
@@ -117,9 +117,9 @@ export default function CorporateGiftingPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 relative">
-             {/* Connector Line (Desktop) */}
-             <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-zinc-200 -z-10" />
-            
+            {/* Connector Line (Desktop) */}
+            <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-zinc-200 -z-10" />
+
             <ProcessStep number="01" title="Consultation" description="We discuss your needs, budget, and timeline." />
             <ProcessStep number="02" title="Selection" description="Choose from our curated sustainable collection." />
             <ProcessStep number="03" title="Customization" description="Personalize with your branding and preferences." />
@@ -147,7 +147,7 @@ export default function CorporateGiftingPage() {
               Contact Us
             </Link>
             <a
-              href="https://wa.me/919910245789" // Replacing with a placeholder if actual not known, keeping format
+              href="https://wa.me/917841815825?text=Hi%2C%20I'm%20interested%20in%20corporate%20gifting%20solutions."
               className="border border-white hover:bg-white hover:text-zinc-900 text-white px-8 py-4 rounded text-lg font-semibold transition-colors min-w-[200px]"
             >
               WhatsApp Us

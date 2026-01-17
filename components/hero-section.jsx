@@ -104,13 +104,13 @@ export function HeroSection() {
   return (
     <section
       className={cn(
-        'min-h-[50vh] max-h-screen aspect-video  w-screen',
+        'min-h-[50vh] max-h-[calc(100vh-76px)] aspect-video  w-screen',
         'relative   bg-zinc-900  '
       )}>
       <button
         onClick={handleScrollDown}
         className={cn(
-          'absolute bottom-0 left-1/2 -translate-x-1/2 z-50 ',
+          'absolute bottom-0 left-1/2 -translate-x-1/2 -translate-y-2 z-50 ',
           'text-sm md:text-base lg:text-xl text-zinc-50  ',
           'flex flex-col items-center cursor-pointer'
         )}>

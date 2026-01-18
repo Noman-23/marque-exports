@@ -5,7 +5,7 @@ import { Suspense } from 'react';
 
 export default function ProductsPage() {
   return (
-    <section className='min-h-screen max-w-7xl !mx-auto !px-4'>
+    <section className='min-h-screen max-w-7xl !mx-auto !px-2 sm:!px-4'>
       <SectionHeading>Products</SectionHeading>
       <p className='text-justify max-w-5xl !mx-auto'>
         Explore our range of plant-based leather materials where innovation meets responsible

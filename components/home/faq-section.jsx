@@ -2,8 +2,8 @@
 
 import { Dot } from 'lucide-react';
 import { useState } from 'react';
-import { AccordionItem } from './ui/accordion/accordion';
-import { SectionHeading } from './ui/headings/section-heading';
+import { AccordionItem } from '../ui/accordion/accordion';
+import { SectionHeading } from '../ui/headings/section-heading';
 
 const FAQS = [
   {

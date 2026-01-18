@@ -2,6 +2,7 @@ import { PRODUCTS } from '@/assets/products';
 import { GET_PRODUCT_BY_SLUG, GET_PRODUCTS_BY_MATERIAL } from '@/components/products/get-products';
 import { cn } from '@/util/cn';
 import Image from 'next/image';
+import { notFound } from 'next/navigation';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -18,6 +19,9 @@ export async function generateStaticParams() {
 export default async function ProductDetailPage({ params }) {
   const { slug } = await params;
   const p = GET_PRODUCT_BY_SLUG(slug);
+
+  if (!p) return notFound();
+
   return (
     <section
       className={cn(

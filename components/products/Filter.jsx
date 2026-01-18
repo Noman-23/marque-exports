@@ -37,7 +37,9 @@ function Button({ children, filter, activeFilter, onClick }) {
   return (
     <button
       className={cn(
-        '!px-5 !py-2 cursor-pointer hover:bg-brand-500 hover:text-zinc-50',
+        '!px-2 xs:!px-5 !py-1 xs:!py-2 cursor-pointer ',
+        '!text-sm xs:!text-base',
+        'hover:bg-brand-500 hover:text-zinc-50',
         filter === activeFilter && 'bg-zinc-900 text-zinc-50'
       )}
       onClick={() => onClick(filter)}>

@@ -1,6 +1,7 @@
 import { Filter } from '@/components/products/Filter';
 import { ProductList } from '@/components/products/product-list';
 import { SectionHeading } from '@/components/ui/headings/section-heading';
+import { Suspense } from 'react';
 
 export default function ProductsPage() {
   return (
@@ -11,8 +12,12 @@ export default function ProductsPage() {
         sourcing. From banana to cactus and eucalyptus, each material offers a distinct texture and
         performance profile—designed to support scalable production without compromising quality.
       </p>
-      <Filter />
-      <ProductList />
+      <Suspense fallback={<p>loading ...</p>}>
+        <Filter />
+      </Suspense>
+      <Suspense fallback={<p>loading ...</p>}>
+        <ProductList />
+      </Suspense>
     </section>
   );
 }

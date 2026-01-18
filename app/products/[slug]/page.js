@@ -29,7 +29,7 @@ export default async function ProductDetailPage({ params }) {
         <h2 className='text-4xl !mb-4'>{p.name}</h2>
         <h3 className='text-2xl'>{p.material} leather</h3>
       </div>
-      <div className={cn('product-card', 'relative grow h-100 border border-zinc-300')}>
+      <div className={cn('product-card', 'relative grow !h-64 md:h-100 border border-zinc-300')}>
         <Image
           src={p.src}
           alt={`product ${p.material} ${p.name}`}

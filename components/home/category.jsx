@@ -25,7 +25,7 @@ export function Category() {
 
 function Card({ src, name = '' }) {
   return (
-    <Link href={`/products?category=${name}`}>
+    <Link href={`/products?material=${name}`}>
       <div className='category-card'>
         <div className='category-img '>
           <Image src={src} alt={name} fill />

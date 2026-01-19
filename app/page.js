@@ -1,12 +1,12 @@
 import { CertificateSection } from '@/components/certification/certification-1';
 import ContactNow from '@/components/contact-now';
+import { Category } from '@/components/home/category';
 import { FAQSection } from '@/components/home/faq-section';
 import { HeroSection } from '@/components/home/hero-section';
-import { Category } from '@/components/home/category';
-import { RevealSlider } from '@/components/home/reveal-slide';
-import { SectionHeading } from '@/components/ui/headings/section-heading';
 import { OurValues } from '@/components/home/our-values';
+import { RevealSlider } from '@/components/home/reveal-slide';
 import { Sustain } from '@/components/home/sustain';
+import { Testimonials } from '@/components/home/testimonials';
 
 export default function HomePage() {
   return (
@@ -17,6 +17,7 @@ export default function HomePage() {
       <RevealSlider leftUrl={'/model-bag-1.png'} rightUrl={'/model-bag-2.png'} />
       <OurValues />
       <Sustain />
+      <Testimonials />
       <FAQSection />
       <ContactNow />
     </>

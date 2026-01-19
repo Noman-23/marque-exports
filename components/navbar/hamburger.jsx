@@ -6,15 +6,15 @@ import { useEffect, useState } from 'react';
 export function Hamburger() {
   const [active, setActive] = useState(false);
 
-  useEffect(() => {
-    if (active) {
-      document.body.style.overflowY = 'hidden';
-      document.body.style.height = '100vh';
-    } else {
-      document.body.style.overflowY = 'auto';
-      document.body.style.height = 'unset';
-    }
-  }, [active]);
+  // useEffect(() => {
+  //   if (active) {
+  //     document.body.style.overflowY = 'hidden';
+  //     document.body.style.height = '100vh';
+  //   } else {
+  //     document.body.style.overflowY = 'auto';
+  //     document.body.style.height = 'unset';
+  //   }
+  // }, [active]);
 
   return (
     <section className={cn('md:hidden')}>

@@ -1,14 +1,14 @@
 'use server';
 
 export async function sendMessage(prevState, data) {
-  // VALIDATION LOGIC HERE IF NEEDED
-
   const name = data.get('name');
   const email = data.get('email');
   const message = data.get('message');
   const phone = data.get('phone');
   const requirement = data.get('requirement');
   const payload = { name, email, message, phone, requirement };
+
+  // VALIDATION LOGIC HERE IF NEEDED
 
   try {
     const formData = new FormData();

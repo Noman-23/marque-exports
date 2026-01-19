@@ -9,7 +9,7 @@ import { ScrollSmoother } from 'gsap/all';
 
 gsap.registerPlugin(ScrollSmoother);
 
-const images = ['/bag-1.jpg', '/bag-2.jpg', '/bag-3.jpg'];
+const images = ['/home/hero/bag-1.png', '/home/hero/bag-2.png', '/home/hero/bag-3.png'];
 
 export function HeroSection() {
   const videoRef = useRef(null);
@@ -110,7 +110,7 @@ export function HeroSection() {
       <button
         onClick={handleScrollDown}
         className={cn(
-          'absolute bottom-0 left-1/2 -translate-x-1/2 -translate-y-2 z-50 ',
+          'absolute bottom-0 left-1/2 -translate-x-1/2 -translate-y-2 z-40 ',
           'text-sm md:text-base lg:text-xl text-zinc-50  ',
           'flex flex-col items-center cursor-pointer'
         )}>

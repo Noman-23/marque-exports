@@ -11,13 +11,13 @@ export function ScrollSmootherProvider({ children }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.innerWidth < 768) return; // disable on mobile
+    const isMobile = window.innerWidth < 768;
 
     const smoother = ScrollSmoother.create({
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
-      smooth: 1.2,
-      effects: true,
+      smooth: isMobile ? 0 : 1.2,
+      effects: !isMobile,
       normalizeScroll: true,
     });
 

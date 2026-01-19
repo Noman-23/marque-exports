@@ -7,6 +7,7 @@ import { Footer } from '@/components/footer';
 import { Toaster } from 'react-hot-toast';
 import { ScrollSmootherProvider } from '@/context/scroll-smoother-ctx';
 import { Providers } from './providers';
+import { Whatsapp } from '@/components/whatsapp';
 
 const shrikhand = Shrikhand({
   variable: '--font-shrikhand',
@@ -40,6 +41,8 @@ export default function RootLayout({ children }) {
         <Providers>
           <AppLoader>
             <Navbar />
+            <Whatsapp />
+
             <ScrollSmootherProvider>
               <main className='grow !mt-20 '>{children}</main>
               <Footer />

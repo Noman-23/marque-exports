@@ -1,5 +1,6 @@
 .mobile-sidebar {
   transform-origin: left center;
+  z-index: 888;
   will-change: transform, opacity;
 }
 

@@ -1,0 +1,11 @@
+.slider {
+  padding-bottom: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+
+.slider::-webkit-scrollbar {
+  display: none;
+}

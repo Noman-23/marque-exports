@@ -34,12 +34,10 @@ export default function CorporateGiftingPage() {
       </section>
 
       {/* Introduction Section */}
-      <section className='!py-16 !px-4 md:!px-8 bg-zinc-50'>
+      <section className='!my-12 !px-4 md:!px-8 bg-zinc-50'>
         <div className=' !mx-auto max-w-6xl text-center space-y-8'>
-          <h2 className='text-3xl md:text-5xl font-josefin font-bold text-zinc-800'>
-            More Than Just a Gift
-          </h2>
-          <p className='text-base md:text-lg text-zinc-600 leading-relaxed font-raleway'>
+          <h2 className='text-3xl md:text-5xl  font-bold text-zinc-800'>More Than Just a Gift</h2>
+          <p className='text-base md:text-lg text-zinc-600 leading-relaxed text-justify '>
             Corporate gifting is an opportunity to strengthen bonds, express gratitude, and reflect
             your company&apos;s values. At Marque Exports, we combine sustainable craftsmanship with
             modern design to create gifts that tell a story. Whether for employees, clients, or
@@ -49,16 +47,13 @@ export default function CorporateGiftingPage() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className='py-20 px-4 md:px-8 bg-white'>
-        <div className='container mx-auto max-w-7xl'>
-          <div className='text-center mb-16'>
-            <h2 className='text-3xl md:text-5xl font-josefin font-bold text-zinc-800 mb-4'>
-              Why Choose Marque Exports?
-            </h2>
-            <div className='w-24 h-1 bg-brand-500 mx-auto rounded-full' />
-          </div>
+      <section className=' !px-4 !py-8  bg-zinc-950'>
+        <div className=' !mx-auto max-w-7xl'>
+          <h2 className='text-center  text-3xl md:text-5xl  font-bold text-zinc-100 !mb-4'>
+            Why Choose Marque Exports?
+          </h2>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8'>
+          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 lg:gap-4'>
             <FeatureCard
               icon={<Leaf className='w-10 h-10 text-brand-500' />}
               title='Sustainable Choices'
@@ -84,21 +79,21 @@ export default function CorporateGiftingPage() {
       </section>
 
       {/* Benefits Section */}
-      <section className='py-20 px-4 md:px-8 bg-stone-100'>
-        <div className='container mx-auto max-w-6xl'>
-          <div className='grid grid-cols-1 md:grid-cols-3 gap-12'>
+      <section className='!py-12 !px-4 md:px-8 bg-zinc-50'>
+        <div className=' !mx-auto max-w-6xl'>
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
             <BenefitItem
-              icon={<Handshake className='w-12 h-12 text-zinc-800' />}
+              icon={<Handshake className='w-12 h-12 text-brand-500' />}
               title='Strengthen Relationships'
               description='Show your clients and partners they are valued with thoughtful, high-quality gestures.'
             />
             <BenefitItem
-              icon={<TrendingUp className='w-12 h-12 text-zinc-800' />}
+              icon={<TrendingUp className='w-12 h-12 text-brand-500' />}
               title='Enhance Brand Visibility'
               description='Keep your brand top-of-mind with premium products that are used and appreciated daily.'
             />
             <BenefitItem
-              icon={<Heart className='w-12 h-12 text-zinc-800' />}
+              icon={<Heart className='w-12 h-12 text-brand-500' />}
               title='Boost Employee Morale'
               description='Celebrate milestones and achievements with gifts that make your team feel truly special.'
             />
@@ -107,20 +102,18 @@ export default function CorporateGiftingPage() {
       </section>
 
       {/* How It Works Section */}
-      <section className='py-20 px-4 md:px-8 bg-zinc-50'>
-        <div className='container mx-auto max-w-6xl'>
-          <div className='text-center mb-16'>
-            <h2 className='text-3xl md:text-5xl font-josefin font-bold text-zinc-800 mb-4'>
-              How It Works
-            </h2>
-            <p className='text-zinc-600 max-w-2xl mx-auto'>
+      <section className='!mb-8 !px-2  bg-zinc-50'>
+        <div className='!mx-auto max-w-6xl'>
+          <div className='text-center !mb-8'>
+            <h2 className='text-3xl md:text-5xl  font-bold text-zinc-800 '>How It Works</h2>
+            <p className='text-zinc-600 max-w-2xl !mx-auto'>
               A seamless process from concept to delivery.
             </p>
           </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 relative'>
+          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 relative !mb-4'>
             {/* Connector Line (Desktop) */}
-            <div className='hidden lg:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-zinc-200 -z-10' />
+            {/* <div className='hidden lg:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-zinc-200 -z-10' /> */}
 
             <ProcessStep
               number='01'
@@ -152,24 +145,20 @@ export default function CorporateGiftingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className='py-24 px-4 bg-zinc-900 text-white text-center'>
-        <div className='container mx-auto max-w-4xl space-y-8'>
-          <h2 className='text-4xl md:text-6xl font-josefin font-bold'>
-            Join Us in Making a Difference
-          </h2>
-          <p className='text-xl text-zinc-300 font-raleway max-w-2xl mx-auto'>
+      <section className='!py-12 !px-4 bg-zinc-900 text-white text-center'>
+        <div className='!mx-auto max-w-4xl space-y-8'>
+          <h2 className='text-3xl !mb-4 md:text-5xl  font-bold'>Join Us in Making a Difference</h2>
+          <p className='text-base md:text-xl text-zinc-300  max-w-2xl !mx-auto'>
             Choose gifts that matter. Sustainable, stylish, and impactful. Let&apos;s create
             something memorable together.
           </p>
-          <div className='flex flex-col sm:flex-row gap-6 justify-center items-center pt-8'>
-            <Link
-              href='/contact-us'
-              className='bg-brand-500 hover:bg-brand-600 text-white px-8 py-4 rounded text-lg font-semibold transition-colors min-w-[200px]'>
-              Contact Us
-            </Link>
+          <div className='flex flex-col sm:flex-row gap-6 justify-center items-center !pt-8'>
+            <LinkCta href={'/contact-us'}>Contact Us</LinkCta>
+
             <a
+              target='_blank'
               href="https://wa.me/917841815825?text=Hi%2C%20I'm%20interested%20in%20corporate%20gifting%20solutions."
-              className='border border-white hover:bg-white hover:text-zinc-900 text-white px-8 py-4 rounded text-lg font-semibold transition-colors min-w-[200px]'>
+              className='border border-white hover:border-zinc-400  text-zinc-50 !px-6 !py-2 text-base font-semibold transition-all'>
               WhatsApp Us
             </a>
           </div>
@@ -181,22 +170,22 @@ export default function CorporateGiftingPage() {
 
 function FeatureCard({ icon, title, description }) {
   return (
-    <div className='p-8 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand-500/30 hover:shadow-lg transition-all duration-300 group text-center space-y-4'>
-      <div className='bg-white w-20 h-20 mx-auto rounded-full flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300'>
+    <div className='!py-8 !px-4 bg-zinc-800 border border-zinc-700 hover:border-brand-500/30 hover:shadow-2xs shadow-zinc-600 transition-all duration-300 group text-center '>
+      <div className='bg-black w-20 h-20 !mx-auto !mb-4 rounded-full flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300'>
         {icon}
       </div>
-      <h3 className='text-xl font-josefin font-bold text-zinc-800'>{title}</h3>
-      <p className='text-zinc-600 leading-relaxed font-raleway text-sm'>{description}</p>
+      <h3 className='text-xl  font-bold text-zinc-100 !mb-2'>{title}</h3>
+      <p className='text-zinc-300 leading-relaxed  text-sm'>{description}</p>
     </div>
   );
 }
 
 function BenefitItem({ icon, title, description }) {
   return (
-    <div className='flex flex-col items-center text-center space-y-4'>
-      <div className='p-4 bg-white rounded-2xl shadow-sm mb-2'>{icon}</div>
-      <h3 className='text-2xl font-josefin font-bold text-zinc-800'>{title}</h3>
-      <p className='text-zinc-600 font-raleway'>{description}</p>
+    <div className='flex flex-col items-center text-center space-y-4 bg-zinc-200/50 !py-4 !px-8'>
+      <div className='!p-4 bg-white rounded-full shadow-sm mb-2'>{icon}</div>
+      <h3 className='text-2xl  font-bold text-zinc-800'>{title}</h3>
+      <p className='text-zinc-600 '>{description}</p>
     </div>
   );
 }
@@ -204,11 +193,11 @@ function BenefitItem({ icon, title, description }) {
 function ProcessStep({ number, title, description }) {
   return (
     <div className='flex flex-col items-center text-center group'>
-      <div className='w-24 h-24 bg-white border-4 border-zinc-100 group-hover:border-brand-500 rounded-full flex items-center justify-center text-3xl font-shrikhand text-zinc-300 group-hover:text-brand-500 transition-colors duration-300 mb-6 z-10 relative'>
+      <div className='w-24 h-24 bg-white border-4 border-zinc-100 group-hover:border-brand-500 rounded-full flex items-center justify-center text-3xl font-shrikhand text-brand-500 transition-colors duration-300 mb-6 z-10 relative'>
         {number}
       </div>
-      <h4 className='text-xl font-bold font-josefin text-zinc-800 mb-2'>{title}</h4>
-      <p className='text-sm text-zinc-600 font-raleway'>{description}</p>
+      <h4 className='text-xl font-bold  text-zinc-800 mb-2'>{title}</h4>
+      <p className='text-sm text-zinc-600 '>{description}</p>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { CertificateSection } from '@/components/certification/certification-1';
 import ContactNow from '@/components/contact-now';
+import { Accessories } from '@/components/home/accessories';
 import { Category } from '@/components/home/category';
 import { FAQSection } from '@/components/home/faq-section';
 import { HeroSection } from '@/components/home/hero-section';
@@ -13,6 +14,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <Category />
+      <Accessories />
       <CertificateSection />
       <RevealSlider leftUrl={'/model-bag-1.png'} rightUrl={'/model-bag-2.png'} />
       <OurValues />

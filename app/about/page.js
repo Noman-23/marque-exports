@@ -8,6 +8,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CounterStat } from '@/components/ui/counter-stat';
 import ContactNow from '@/components/contact-now';
+import { LinkCta } from '@/components/ui/buttons/link-cta';
 
 export default function AboutPage() {
   return (
@@ -58,21 +59,19 @@ export default function AboutPage() {
 function AboutHeader() {
   return (
     <header>
-      <h2 className='text-7xl md:text-9xl'>ABOUT</h2>
-      <section className='grid grid-cols-1 grid-rows-[100px_1fr_2fr]  xs:grid-cols-[170px_1fr] xs:grid-rows-2  md:grid-rows-1  md:grid-cols-[200px_1fr_240px] gap-2 md:gap-4 h-140 sm:h-100 md:h-80'>
-        <div className='flex flex-row xs:flex-col gap-4 justify-between'>
-          <div>
-            <h2 className='text-7xl md:text-9xl'>US</h2>
-            <p className='text-zinc-700 uppercase text-xs md:text-base'>
-              based in nagpur, <br /> India
-            </p>
-          </div>
-          <p className='text-zinc-600 text-xs md:text-sm uppercase'>
-            eco-friendly <br />
-            vegan, plant-based <br /> cruelty free materials
-          </p>
-        </div>
-        <div className='relative '>
+      <div className='flex flex-col w-max !mb-8 !mx-auto'>
+        <h2 className='text-7xl md:text-9xl'>ABOUT US</h2>
+        {/* <p className='text-zinc-700 uppercase text-xs md:text-base text-right'>
+          based in nagpur, India
+        </p> */}
+      </div>
+
+      <h3 className='text-brand-500 uppercase text-center text-3xl !mb-4'>
+        Innovative design is our passion
+      </h3>
+
+      <div className=' grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-4 !px-2'>
+        <div className='relative min-h-64'>
           <Image
             src={'/about/about-1.jpg'}
             alt='about 1'
@@ -80,22 +79,17 @@ function AboutHeader() {
             className='object-bottom object-cover'
           />
         </div>
-        <div className='flex flex-col xs:flex-row  md:flex-col gap-4 xs:col-span-2 md:col-span-1'>
-          <div className='relative w-full  grow '>
-            <Image src={'/about/about-2.png'} alt='about 2' fill className='object-cover' />
-          </div>
-          <div className='text-justify text-sm'>
-            <p>
-              Marque Exports is a trusted merchant exporter committed to sourcing and delivering
-              high-quality vegan leather products.
-            </p>
-            <p>
-              We partner with certified manufacturers to offer sustainable alternatives to
-              traditional leather for the global conscious consumer.
-            </p>
-          </div>
+        <div className='flex flex-col  gap-4'>
+          <p className='text-justify text-base'>
+            Marque Exports is a trusted merchant exporter based in India, committed to sourcing and
+            delivering high-quality vegan leather products made from plant-based, cruelty-free
+            materials and environmentally responsible.. We partner with certified manufacturers to
+            offer sustainable alternatives to traditional leather for the global conscious consumer.
+          </p>
+
+          <LinkCta href={'contact-us'}>CUSTOM NOW</LinkCta>
         </div>
-      </section>
+      </div>
     </header>
   );
 }
@@ -117,8 +111,8 @@ function CardsSection() {
     <section
       className={cn(
         'grid grid-cols-1 lg:grid-cols-3 gap-8 ',
-        ' !mx-auto !my-12 ',
-        'md:skew-x-[-4deg]'
+        ' !mx-auto !my-12 '
+        // 'md:skew-x-[-4deg]'
       )}>
       <Card
         icon={<Leaf />}

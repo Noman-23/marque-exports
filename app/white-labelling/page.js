@@ -8,25 +8,25 @@ import Link from 'next/link';
 export default function WhiteLabellingPage() {
   return (
     <main className=''>
-      <section className=' bg-zinc-900 !px-4 !py-16 '>
+      <section className=' bg-accent-50 !px-4 !pt-12 !pb-8 '>
         <div className='max-w-5xl !mx-auto'>
           <h2
             className={cn(
-              ' text-5xl sm:text-7xl text-zinc-50 text-center font-shrikhand ',
+              ' text-5xl sm:text-7xl text-zinc-900 text-center font-shrikhand ',
               '!mb-4'
             )}>
             Marque Exports
           </h2>
-          <h3 className='text-2xl sm:text-3xl text-zinc-400 text-center !mb-8'>
+          <h3 className='text-2xl sm:text-3xl text-zinc-800 text-center !mb-8'>
             Your Strategic Partner in Sustainable Fashion Manufacturing
           </h3>
-          <p className='text-zinc-200 text-base sm:text-xl text-justify !mb-4 leading-relaxed'>
+          <p className='text-zinc-700 text-base sm:text-xl text-justify !mb-4 leading-relaxed'>
             At Marque Exports, we collaborate with forward-thinking fashion brands to bring
             responsible, high-quality collections to life. Our white-label and private-label
             manufacturing solutions are designed to support brands that value sustainability,
             craftsmanship, and long-term impact.
           </p>
-          <p className='text-zinc-200 text-base sm:text-xl text-justify leading-relaxed'>
+          <p className='text-zinc-700 text-base sm:text-xl text-justify leading-relaxed'>
             We combine ethical sourcing, thoughtful design, and precision manufacturing to help you
             deliver fashion that aligns with modern consumer expectations and global sustainability
             standards.
@@ -37,14 +37,13 @@ export default function WhiteLabellingPage() {
         </div>
       </section>
 
-      <section className='bg-zinc-100 !pt-12 !pb-16 sm:!px-8 '>
+      <section className=' !pt-12 !pb-16 sm:!px-8 '>
         <SectionHeading className='!mb-8 font-shrikhand'>Our Services</SectionHeading>
 
         <CardsSection />
       </section>
 
-      {/* Why Partner Section */}
-      <section className='!py-20 !px-4 bg-zinc-50'>
+      <section className='!py-20 !px-4 '>
         <div className=' max-w-6xl !mx-auto text-center'>
           <SectionHeading className='!mb-8 font-bold'>
             Why Partner with Marque Exports?
@@ -55,18 +54,18 @@ export default function WhiteLabellingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className={cn('!py-12 !px-4 bg-zinc-800 text-zinc-50 text-center')}>
+      <section className={cn('!py-12 !px-4 bg-accent-100  text-center')}>
         <div className={cn(' max-w-4xl !mx-auto', 'flex flex-col gap-8')}>
-          <h2 className='text-3xl md:text-4xl font-shrikhand mb-6 text-zinc-100'>
+          <h2 className='text-3xl md:text-4xl font-shrikhand mb-6 text-zinc-900'>
             Build the Future of Responsible Fashion with Marque Exports
           </h2>
-          <p className='text-base md:text-xl text-center  text-zinc-300 mb-10 max-w-3xl !mx-auto'>
+          <p className='text-base md:text-xl text-center  text-zinc-800 mb-10 max-w-3xl !mx-auto'>
             Whether you are launching a new label or scaling an existing brand, Marque Exports
             provides the expertise, infrastructure, and sustainable practices needed to turn your
             vision into reality.
           </p>
           <LinkCta href={'/contact-us'}>Get in Touch Today</LinkCta>
-          <p className='mt-6 text-base text-zinc-300 '>
+          <p className='mt-6 text-base text-zinc-700 '>
             Explore how we can support your sustainable fashion journey.
           </p>
         </div>
@@ -108,14 +107,14 @@ function Card({ icon, heading = '', description = '' }) {
   return (
     <div
       className={cn(
-        'bg-zinc-50 !py-8 !px-6 shadow-lg border border-transparent group hover:border-brand-300 transition-all  '
+        'bg-white !py-8 !px-6 shadow-lg border border-transparent hover:border-brand-300 transition-all  '
       )}>
       <h4
         className={cn(
           'text-center uppercase text-brand-500 text-2xl !mb-2',
           'flex flex-col items-center justify-center gap-2'
         )}>
-        <span className='border-3 border-zinc-200 group-hover:border-brand-200 bg-white shadow-sm !p-5 rounded-full'>
+        <span className='border-3 border-brand-200 bg-white shadow-sm !p-5 rounded-full'>
           {icon}
         </span>
         {heading}
@@ -171,14 +170,13 @@ function Feature({ step, title, description }) {
   return (
     <div
       className={cn(
-        'flex flex-col items-center  gap-4 bg-zinc-200/50 hover:bg-zinc-100',
+        'flex flex-col items-center   gap-2 bg-zinc-200 hover:bg-zinc-300',
         ' !p-8 !px-2 xs:!px-8'
       )}>
       <h5
         className={cn(
-          ' rounded-full bg-brand-100 text-brand-600 font-bold text-3xl',
-          'aspect-square w-20 grid  place-items-center',
-          '!mb-2'
+          ' rounded-full border-2 border-brand-600 text-brand-600 font-bold text-3xl',
+          'aspect-square w-20 grid  place-items-center'
         )}>
         {step}
       </h5>

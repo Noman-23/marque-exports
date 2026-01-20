@@ -46,18 +46,31 @@
   --brand-300: #87bcc1;
   --brand-400: #5fa5ac;
   --brand-500: hsl(185, 47%, 40%);
-
   --brand-600: #2c7279;
   --brand-700: #21565b;
   --brand-800: #16393c;
   --brand-900: #0b1d1e;
   /* brand */
 
+  /* accent */
+  --accent-50: #fbf8f5;
+  --accent-100: #f7f1eb;
+  --accent-200: #efe3d6;
+  --accent-300: #e6d5c2;
+  --accent-400: #dec7ad;
+  --accent-500: #d6b999;
+  --accent-600: #ab947a;
+  --accent-700: #806f5c;
+  --accent-800: #564a3d;
+  --accent-900: #2b251f;
+  /* accent */
+
 }
 
 @theme inline {
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  /* brand */
   --color-brand-50: var(--brand-50);
   --color-brand-100: var(--brand-100);
   --color-brand-200: var(--brand-200);
@@ -68,6 +81,20 @@
   --color-brand-700: var(--brand-700);
   --color-brand-800: var(--brand-800);
   --color-brand-900: var(--brand-900);
+  /* accent */
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+  /* accent */
+
+
   /* fonts */
   --font-shrikhand: var(--font-shrikhand);
   --font-raleway: var(--font-raleway);

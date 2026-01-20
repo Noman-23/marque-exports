@@ -42,7 +42,7 @@ export function Footer() {
         <section className='flex gap-4 justify-between flex-wrap md:flex-nowrap'>
           <div className='flex-[0_0_16rem]'>
             <h6 className='text-xl text-white font-semibold !mb-4'>Address</h6>
-            <p>Ramaji heights, Chapru square, Nagpur, Maharashtra, 440008</p>
+            <p>250 Ashland Place, Brooklyn, New York 11217</p>
           </div>
           <div className='shrink-0 grow md:grow-0'>
             <h6 className='text-xl text-white font-semibold !mb-4'>Follow Us</h6>

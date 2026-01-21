@@ -1,4 +1,4 @@
-import { Filter } from '@/components/products/Filter';
+import { FilterByMaterial } from '@/components/products/filter-by-material';
 import { ProductList } from '@/components/products/product-list';
 import { SectionHeading } from '@/components/ui/headings/section-heading';
 import { Suspense } from 'react';
@@ -13,7 +13,7 @@ export default function ProductsPage() {
         performance profile—designed to support scalable production without compromising quality.
       </p>
       <Suspense fallback={<p>loading ...</p>}>
-        <Filter />
+        <FilterByMaterial />
       </Suspense>
       <Suspense fallback={<p>loading ...</p>}>
         <ProductList />

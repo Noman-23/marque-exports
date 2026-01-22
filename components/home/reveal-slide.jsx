@@ -121,7 +121,9 @@ export function RevealSlider({ leftUrl, rightUrl }) {
             'w-1 absolute top-0 bottom-0 ',
             'bg-zinc-50 cursor-grab pointer-events-auto'
           )}>
-          <button className='!p-2 rounded-[50%] bg-white text-zinc-800 cursor-grab  '>
+          <button
+            aria-label='handle'
+            className='!p-2 rounded-[50%] bg-white text-zinc-800 cursor-grab  '>
             <ChevronsLeftRight size={20} />
           </button>
         </div>

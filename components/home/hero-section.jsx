@@ -120,10 +120,10 @@ export function HeroSection() {
       <ScrollDown />
 
       <div className='absolute inset-y-1/2 -translate-y-1/2 z-25 flex w-full justify-between !px-2 md:!px-4 text-white'>
-        <button onClick={() => playSlide(-1)} className='cursor-pointer'>
+        <button aria-label='previous' onClick={() => playSlide(-1)} className='cursor-pointer'>
           <ChevronLeft size={48} className='bg-white/20 rounded-full !p-2' />
         </button>
-        <button onClick={() => playSlide(1)} className='cursor-pointer'>
+        <button aria-label='next' onClick={() => playSlide(1)} className='cursor-pointer'>
           <ChevronRight size={48} className='bg-white/10 rounded-full !p-2' />
         </button>
       </div>
@@ -133,10 +133,18 @@ export function HeroSection() {
       <img
         ref={baseImg}
         src={images[0]}
+        alt='hero base'
         className='absolute inset-0 w-full h-full object-cover z-10 brightness-75'
+        fetchPriority='high'
       />
       <div ref={revealWrap} className='absolute inset-0 z-20 brightness-75'>
-        <img ref={revealImg} src={images[1]} className='w-full h-full object-cover' />
+        <img
+          ref={revealImg}
+          src={images[1]}
+          alt='hero reveal'
+          className='w-full h-full object-cover'
+          fetchPriority='high'
+        />
       </div>
     </section>
   );
@@ -150,6 +158,7 @@ function ScrollDown() {
   return (
     <button
       onClick={handleScrollDown}
+      aria-label='scroll down'
       className={cn(
         'absolute bottom-0 left-1/2 -translate-x-1/2 -translate-y-2 z-40 ',
         'text-sm md:text-base lg:text-xl text-zinc-50  ',

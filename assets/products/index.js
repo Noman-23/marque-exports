@@ -174,5 +174,5 @@ export const PRODUCTS_BY_CATEGORY = [
   { name: 'wallet-030', category: 'wallets', src: wallet_30 },
   { name: 'wallet-031', category: 'wallets', src: wallet_31 },
   { name: 'wallet-032', category: 'wallets', src: wallet_32 },
-  { name: 'wallet-033', category: 'wallets', src: wallet_33 },
+  // { name: 'wallet-033', category: 'wallets', src: wallet_33 },
 ];

@@ -16,17 +16,17 @@ export async function sendMessage(prevState, data) {
       formData.append(key, value);
     }
     formData.append('access_key', process.env.WEB3FORMS_ACCESS_KEY);
-    console.log(formData);
+    // console.log(formData);
 
     const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       body: formData,
     });
 
-    console.log('Web3Forms Response:', response.status, response.statusText);
+    // console.log('Web3Forms Response:', response.status, response.statusText);
 
     if (!response.ok) {
-      console.error('Web3Forms HTTP Error:', response.status);
+      // console.error('Web3Forms HTTP Error:', response.status);
       return {
         errors: [
           `Request failed with status ${response.status}: ${response.statusText}. Check your access key.`,
@@ -39,11 +39,11 @@ export async function sendMessage(prevState, data) {
     if (data.success) {
       return { success: true, message: 'Message sent successfully!' };
     } else {
-      console.error('Web3Forms Error:', data.message);
+      // console.error('Web3Forms Error:', data.message);
       return { errors: [data.message || 'Failed to send message'] };
     }
   } catch (error) {
-    console.error('SendMessage Error:', error);
+    // console.error('SendMessage Error:', error);
     return { errors: ['Failed to send message, please try again later.'] };
   }
 }

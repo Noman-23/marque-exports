@@ -11,9 +11,9 @@ export function CounterStat({ value, label, suffix }) {
 
   return (
     <div ref={containerRef}>
-      <h5 ref={numberRef} className='text-7xl leading-none sm:text-8xl'>
+      <h4 ref={numberRef} className='text-7xl leading-none sm:text-8xl'>
         0{suffix}
-      </h5>
+      </h4>
       <p className='text-base leading-none sm:text-xl'>{label}</p>
     </div>
   );

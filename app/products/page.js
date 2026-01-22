@@ -3,6 +3,11 @@ import { ProductList } from '@/components/products/product-list';
 import { SectionHeading } from '@/components/ui/headings/section-heading';
 import { Suspense } from 'react';
 
+export const metadata = {
+  title: 'Products | Marque Exports',
+  description:
+    'Explore our range of plant-based leather materials where innovation meets responsible sourcing.',
+};
 export default function ProductsPage() {
   return (
     <section className='min-h-screen max-w-7xl !mx-auto !px-2 sm:!px-4'>

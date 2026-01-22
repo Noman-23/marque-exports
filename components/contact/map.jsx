@@ -67,7 +67,7 @@ export function ScrollMap({ className }) {
 }
 
 const mapUrl =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7441.994573495419!2d79.12112818659804!3d21.152506265426354!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4c7507d293487%3A0x485a871e4166f2e5!2sMarque%20exports!5e0!3m2!1sen!2sin!4v1768378802735!5m2!1sen!2sin';
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3025.3686030490703!2d-73.97880350000001!3d40.68787895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25bb24b4a7fa1%3A0x13081a758e9731db!2s250%20Ashland%20Pl%2C%20Brooklyn%2C%20NY%2011217%2C%20USA!5e0!3m2!1sen!2sin!4v1769071569722!5m2!1sen!2sin';
 
 function Map({ onLoad }) {
   return (

@@ -32,7 +32,7 @@ export function Footer() {
           'flex justify-between gap-8 flex-col md:flex-row'
         )}>
         <section className='w-full md:w-1/2'>
-          <h6 className='text-xl text-white font-semibold !mb-4'>About Us</h6>
+          <h4 className='text-xl text-white font-semibold !mb-4'>About Us</h4>
           <p className='text-justify'>
             We believe fashion and lifestyle products should not come at the cost of the planet or
             its animals. Our brand stands for ethical trade, eco-responsibility, and innovation in
@@ -41,11 +41,14 @@ export function Footer() {
         </section>
         <section className='flex gap-4 justify-between flex-wrap md:flex-nowrap'>
           <div className='flex-[0_0_16rem]'>
-            <h6 className='text-xl text-white font-semibold !mb-4'>Address</h6>
-            <p>250 Ashland Place, Brooklyn, New York 11217</p>
+            <h4 className='text-xl text-white font-semibold !mb-4'>Address</h4>
+            <p className='text-white font-semibold'>USA</p>
+            <p className='!mb-2'>250 Ashland Place, Brooklyn, New York 11217</p>
+            <p className='text-white font-semibold'>INDIA</p>
+            <p>Ramaji heights, Chapru square, Nagpur, Maharashtra, 440008</p>
           </div>
           <div className='shrink-0 grow md:grow-0'>
-            <h6 className='text-xl text-white font-semibold !mb-4'>Follow Us</h6>
+            <h4 className='text-xl text-white font-semibold !mb-4'>Follow Us</h4>
             <ul className='flex flex-row md:flex-col gap-4 md:gap-2 text-zinc-400'>
               <li>
                 <a

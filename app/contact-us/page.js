@@ -2,6 +2,11 @@ import { ContactUsForm } from '@/components/contact/contact-us-form';
 import { ScrollMap } from '@/components/contact/map';
 import { cn } from '@/util/cn';
 
+export const metadata = {
+  title: 'Contact Us | Marque Exports',
+  description: 'Get in touch with Marque Exports for inquiries and support.',
+};
+
 export default function ContactUsPage() {
   return (
     <section className={cn('section-container  !px-2', 'flex  justify-center ')}>

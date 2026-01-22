@@ -46,14 +46,17 @@ export function SplashScreen({ onFinish }) {
           'flex flex-col gap-12 items-center justify-center',
           'fixed  inset-0 z-[9999]  bg-neutral-950 text-zinc-50 '
         )}>
-        <div className={cn('logo-icon', 'relative w-50 aspect-square scale-50 opacity-50 ')}>
+        <div className={cn('logo-icon', 'relative  scale-50 opacity-50 ')}>
           <Image
             src={'/icon.svg'}
             alt='Marque exports'
-            fill
+            // fill
+            width={200}
+            height={200}
             className='object-cover'
             priority
             loading='eager'
+            fetchPriority='high'
           />
         </div>
         <div className='number-container '>

@@ -2,20 +2,24 @@ import { AnimatedHeading } from '@/components/ui/animated-heading';
 import { ScrollImage } from '@/components/ui/scroll-image';
 import { cn } from '@/util/cn';
 
-import './about-us.css';
-import { Leaf, Lightbulb, Target } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { CounterStat } from '@/components/ui/counter-stat';
 import ContactNow from '@/components/contact-now';
 import { LinkCta } from '@/components/ui/buttons/link-cta';
+import { CounterStat } from '@/components/ui/counter-stat';
+import { Leaf, Lightbulb, Target } from 'lucide-react';
+import Image from 'next/image';
+import './about-us.css';
+
+export const metadata = {
+  title: 'About Us | Marque Exports',
+  description:
+    'Marque Exports is a trusted merchant exporter based in India, committed to sourcing and delivering high-quality vegan leather products made from plant-based, cruelty-free materials',
+};
 
 export default function AboutPage() {
   return (
     <section>
       <section className={cn('section-container !max-w-6xl', 'min-h-screen  !px-2 ')}>
         <AboutHeader />
-        {/* <Heading /> */}
         <CardsSection />
 
         <section
@@ -31,23 +35,6 @@ export default function AboutPage() {
           />
           <ImageCardText line1='recycle rubbish crafting' line2='Fashion Apparel' />
         </section>
-        {/* <section
-          className={cn(
-            'h-[80vh] !py-8 !mx-auto',
-            '  grid grid-cols-1 grid-rows-3  md:grid-cols-2 md:grid-rows-1'
-          )}>
-          <ImageCardText
-            className=' row-start-3 md:row-start-1 '
-            line1='recycle rubbish crafting'
-            line2='Fashion Apparel'
-          />
-          <ScrollImage
-            className='bg-zinc-100 row-span-2  '
-            src='/store.jpg'
-            alt='Store'
-            start='top 35%'
-          />
-        </section> */}
         <CreativeSection />
       </section>
       <CounterSection />
@@ -61,9 +48,6 @@ function AboutHeader() {
     <header>
       <div className='flex flex-col w-max !mb-8 !mx-auto'>
         <h2 className='text-7xl md:text-9xl'>ABOUT US</h2>
-        {/* <p className='text-zinc-700 uppercase text-xs md:text-base text-right'>
-          based in nagpur, India
-        </p> */}
       </div>
 
       <h3 className='text-brand-500 uppercase text-center text-3xl !mb-4'>
@@ -77,6 +61,8 @@ function AboutHeader() {
             alt='about 1'
             fill
             className='object-bottom object-cover'
+            priority
+            fetchPriority='high'
           />
         </div>
         <div className='flex flex-col  gap-4'>
@@ -94,24 +80,12 @@ function AboutHeader() {
   );
 }
 
-function Heading() {
-  return (
-    <h2
-      className={cn(
-        'text-[clamp(1.5rem,1.2143rem+1.4286vw,2.5rem)] !mb-4',
-        'uppercase font-josefin text-center text-zinc-950'
-      )}>
-      Where Style Meets <br /> Compassion
-    </h2>
-  );
-}
-
 function CardsSection() {
   return (
     <section
       className={cn(
-        'grid grid-cols-1 lg:grid-cols-3 gap-8 ',
-        ' !mx-auto !my-12 '
+        'grid grid-cols-1 lg:grid-cols-3 gap-4 ',
+        ' !mx-auto !py-12 !px-4   '
         // 'md:skew-x-[-4deg]'
       )}>
       <Card
@@ -221,19 +195,6 @@ function CounterSection() {
       <CounterStat value={250} suffix='+' label='projects' />
       <CounterStat value={18} label='divisions' />
       <CounterStat value={173} suffix='+' label='new design' />
-
-      {/* <div>
-        <h5 className='text-7xl leading-none sm:text-8xl'>250+</h5>
-        <p className='text-base leading-none sm:text-xl'>projects</p>
-      </div>
-      <div>
-        <h5 className='text-7xl leading-none sm:text-8xl'>18</h5>
-        <p className='text-base leading-none sm:text-xl'>divisions</p>
-      </div>
-      <div>
-        <h5 className='text-7xl leading-none sm:text-8xl'>173+</h5>
-        <p className='text-base leading-none sm:text-xl'>new design</p>
-      </div> */}
     </section>
   );
 }

@@ -1,9 +1,13 @@
-import ContactNow from '@/components/contact-now';
 import { LinkCta } from '@/components/ui/buttons/link-cta';
 import { SectionHeading } from '@/components/ui/headings/section-heading';
 import { cn } from '@/util/cn';
 import { Factory, Leaf, PencilRuler } from 'lucide-react';
-import Link from 'next/link';
+
+export const metadata = {
+  title: 'White Labelling | Marque Exports',
+  description:
+    'At Marque Exports, we collaborate with forward-thinking fashion brands to bring responsible, high-quality collections to life. Our white-label and private-label manufacturing solutions are designed to support brands that value sustainability, craftsmanship, and long-term impact.',
+};
 
 export default function WhiteLabellingPage() {
   return (

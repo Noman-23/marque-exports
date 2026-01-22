@@ -11,7 +11,7 @@ export const GET_PRODUCT_BY_SLUG = (slug = '') => {
 };
 
 export const GET_PRODUCTS_BY_CATEGORY = (cat = '') => {
-  console.log(cat);
+  // console.log(cat);
   if (cat === 'all' || cat === '') return PRODUCTS_BY_CATEGORY;
 
   return PRODUCTS_BY_CATEGORY.filter((p) => p.category === cat);

@@ -59,9 +59,9 @@ function Value({ label = '', src, w }) {
         )}>
         <Image src={src} alt={label} className={cn(' object-center', w)} />
       </div>
-      <h5 className='text-accent-700 font-semibold text-[10px] xs:text-[1.75vw] text-center'>
+      <p className='text-accent-700 font-semibold text-[10px] xs:text-[1.75vw] text-center'>
         {label}
-      </h5>
+      </p>
     </div>
   );
 }

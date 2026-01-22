@@ -35,7 +35,7 @@ export function ContactUsForm() {
       }
     } catch (error) {
       setErrors(['Failed to send message, please try again later.']);
-      console.error('Error:', error);
+      // console.error('Error:', error);
     } finally {
       setLoading(false);
     }

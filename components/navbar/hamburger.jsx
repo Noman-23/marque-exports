@@ -39,7 +39,7 @@ export function Hamburger() {
             <NavLink onClick={() => setActive(false)} href={'/about'}>
               About Us
             </NavLink>
-            <NavLink onClick={() => setActive(false)} href={'/products'}>
+            <NavLink onClick={() => setActive(false)} href={'/products/category'}>
               Products
             </NavLink>
             <NavLink onClick={() => setActive(false)} href={'/corporate-gifting'}>
@@ -60,7 +60,11 @@ export function Hamburger() {
 
 function Button({ className, onClick, ...props }) {
   return (
-    <button onClick={onClick} className={cn('hamburger', className)} {...props}>
+    <button
+      onClick={onClick}
+      className={cn('hamburger', className)}
+      {...props}
+      aria-label='hamburger menu'>
       <svg className='hamburger-line-1' height='3'>
         <line x1='0' y1='1' x2='100%' y2='1' stroke='currentColor' strokeWidth='3' />
       </svg>

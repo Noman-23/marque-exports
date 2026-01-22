@@ -153,6 +153,7 @@ export function Testimonials() {
       {/* Arrows */}
       <div className='flex justify-end gap-2 !mb-4'>
         <button
+          aria-label='previous slide'
           onClick={handlePrev}
           disabled={!canPrev}
           className={`!p-2 rounded-full border ${
@@ -161,6 +162,7 @@ export function Testimonials() {
           <ChevronLeft />
         </button>
         <button
+          aria-label='next slide'
           onClick={handleNext}
           disabled={!canNext}
           className={`!p-2 rounded-full border ${
@@ -214,12 +216,12 @@ function Card({ src, rating = 5, name, city, isVerified = true, review }) {
           ))}
         </div>
         <div className='!mb-2  '>
-          <h6 className='flex text-lg items-center justify-start'>
+          <p className='flex text-lg items-center justify-start'>
             <svg className='w-4' height='3'>
               <line x1='0' y1='1' x2='10' y2='1' stroke='currentColor' strokeWidth='2' />
             </svg>
             {name}, {city}
-          </h6>
+          </p>
           {isVerified && (
             <p className='text-zinc-500 text-sm flex items-center gap-1  capitalize'>
               <Check size={16} />

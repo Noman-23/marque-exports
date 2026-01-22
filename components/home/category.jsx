@@ -28,7 +28,7 @@ function Card({ src, name = '' }) {
     <Link href={`/products?material=${name}`}>
       <div className='category-card'>
         <div className='category-img '>
-          <Image src={src} alt={name} fill />
+          <Image src={src} alt={name} fill sizes='@media (max-width: 768px) 100vw, 33vw' />
           <div className='category-img-overlay'>
             <div>
               <p>{name} leather</p>

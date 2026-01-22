@@ -20,7 +20,10 @@ export function ProductListByCategory() {
               src={p.src}
               alt={`product ${p.category} ${p.name}`}
               fill
+              sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
               className='product-img !object-cover'
+              loading='lazy'
+              placeholder='blur'
             />
             <div className='product-img-overlay'>
               <div>

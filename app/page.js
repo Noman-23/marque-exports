@@ -9,6 +9,12 @@ import { RevealSlider } from '@/components/home/reveal-slide';
 import { Sustain } from '@/components/home/sustain';
 import { Testimonials } from '@/components/home/testimonials';
 
+export const metadata = {
+  title: 'Marque Exports',
+  description:
+    'Marque Exports is a trusted merchant exporter based in India, committed to sourcing and delivering high-quality vegan leather products made from plant-based, cruelty-free materials',
+};
+
 export default function HomePage() {
   return (
     <>

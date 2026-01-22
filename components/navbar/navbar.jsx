@@ -23,7 +23,7 @@ export function Navbar() {
       </Link>
       <ul className='hidden md:flex items-center  gap-4 lg:gap-8  text-zinc-900 '>
         <NavLink href={'/about'}>About Us</NavLink>
-        <NavLink href={'/products'}>Products</NavLink>
+        <NavLink href={'/products/category'}>Products</NavLink>
         <NavLink href={'/corporate-gifting'}>Corporate Gifting</NavLink>
         <NavLink href={'/white-labelling'}>White Labelling</NavLink>
         {/* <NavLink href={'/shop'}>Shop by Material</NavLink> */}

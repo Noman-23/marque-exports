@@ -20,14 +20,14 @@ export function FilterByCategory() {
       <FilterButton filter='all' activeFilter={activeFilter} onClick={handleFilter}>
         All Products
       </FilterButton>
+      <FilterButton filter='shoes' activeFilter={activeFilter} onClick={handleFilter}>
+        Footwear
+      </FilterButton>
       <FilterButton filter='bags' activeFilter={activeFilter} onClick={handleFilter}>
         Bags
       </FilterButton>
       <FilterButton filter='wallets' activeFilter={activeFilter} onClick={handleFilter}>
         Wallets
-      </FilterButton>
-      <FilterButton filter='shoes' activeFilter={activeFilter} onClick={handleFilter}>
-        Shoes
       </FilterButton>
     </div>
   );

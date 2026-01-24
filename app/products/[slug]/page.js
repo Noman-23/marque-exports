@@ -29,16 +29,16 @@ export default async function ProductDetailPage({ params }) {
         'flex flex-col md:flex-row gap-8',
         'md:items-center '
       )}>
-      <div className=' uppercase font-normal'>
+      {/* <div className=' uppercase font-normal'>
         <h2 className='text-4xl !mb-4'>{p.name}</h2>
         <h3 className='text-2xl'>{p.material} leather</h3>
-      </div>
-      <div className={cn('product-card', 'relative grow')}>
+      </div> */}
+      <div className={cn('product-card', 'relative grow  border border-zinc-400')}>
         <Image
           src={p.src}
           alt={`product ${p.material} ${p.name}`}
           // fill
-          className='product-img max-h-[80vh] !object-contain'
+          className='product-img max-h-[80vh] !object-contain !mx-auto'
         />
       </div>
     </section>

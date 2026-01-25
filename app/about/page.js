@@ -5,7 +5,7 @@ import { cn } from '@/util/cn';
 import ContactNow from '@/components/contact-now';
 import { LinkCta } from '@/components/ui/buttons/link-cta';
 import { CounterStat } from '@/components/ui/counter-stat';
-import { Leaf, Lightbulb, Target } from 'lucide-react';
+import { Leaf, Lightbulb, ShieldCheck, Target, Zap } from 'lucide-react';
 import Image from 'next/image';
 import './about-us.css';
 
@@ -18,9 +18,36 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <section>
-      <section className={cn('section-container !max-w-6xl', 'min-h-screen  !px-2 ')}>
+      <section className={cn('section-container !max-w-6xl', 'min-h-screen !px-2 ')}>
         <AboutHeader />
-        <CardsSection />
+        {/* <CardsSection /> */}
+        <section className='flex gap-8  flex-col lg:flex-row !my-12 '>
+          <div className='flex flex-col gap-4 '>
+            <CardAbout
+              icon={<ShieldCheck stroke='#fff' className='size-6 xs:size-8' />}
+              heading='What We Stand For'
+              description=' We believe fashion and lifestyle products should not come at the cost of the planet or
+            its animals. Our brand stands for ethical trade, eco-responsibility, and innovation in
+            sustainable materials.'
+            />
+            <CardAbout
+              icon={<Target stroke='#fff' className='size-6 xs:size-8' />}
+              heading='Our Mission'
+              description='To make sustainable fashion the global norm by exporting premium vegan leather products
+            that are stylish, eco-conscious, and cruelty-free. We achieve this through ethical
+            sourcing, quality control, global outreach, and partnerships with certified
+            manufacturers who prioritize sustainability and innovation.'
+            />
+
+            <CardAbout
+              icon={<Lightbulb stroke='#fff' className='size-6 xs:size-8' />}
+              heading='OUR VISION'
+              description='To lead the global transformation towards an eco-friendly and sustainable future by
+            offering innovative, high-performance bio-based material solutions​'
+            />
+          </div>
+          <Video />
+        </section>
 
         <section
           className={cn(
@@ -80,55 +107,90 @@ function AboutHeader() {
   );
 }
 
-function CardsSection() {
+// function CardsSection() {
+//   return (
+//     <section
+//       className={cn(
+//         'grid grid-cols-1 lg:grid-cols-3 gap-4 ',
+//         ' !mx-auto !py-12 !px-4   '
+//         // 'md:skew-x-[-4deg]'
+//       )}>
+//       <Card
+//         icon={<Leaf />}
+//         heading='What We Stand For'
+//         description=' We believe fashion and lifestyle products should not come at the cost of the planet or
+//             its animals. Our brand stands for ethical trade, eco-responsibility, and innovation in
+//             sustainable materials.'
+//       />
+
+//       <Card
+//         icon={<Target />}
+//         heading='Our Mission'
+//         description='To make sustainable fashion the global norm by exporting premium vegan leather products
+//             that are stylish, eco-conscious, and cruelty-free. We achieve this through ethical
+//             sourcing, quality control, global outreach, and partnerships with certified
+//             manufacturers who prioritize sustainability and innovation.'
+//       />
+
+//       <Card
+//         icon={<Lightbulb />}
+//         heading='OUR VISION'
+//         description='To lead the global transformation towards an eco-friendly and sustainable future by
+//             offering innovative, high-performance bio-based material solutions​'
+//       />
+//     </section>
+//   );
+// }
+
+function Video() {
   return (
-    <section
-      className={cn(
-        'grid grid-cols-1 lg:grid-cols-3 gap-4 ',
-        ' !mx-auto !py-12 !px-4   '
-        // 'md:skew-x-[-4deg]'
-      )}>
-      <Card
-        icon={<Leaf />}
-        heading='What We Stand For'
-        description=' We believe fashion and lifestyle products should not come at the cost of the planet or
-            its animals. Our brand stands for ethical trade, eco-responsibility, and innovation in
-            sustainable materials.'
-      />
-
-      <Card
-        icon={<Target />}
-        heading='Our Mission'
-        description='To make sustainable fashion the global norm by exporting premium vegan leather products
-            that are stylish, eco-conscious, and cruelty-free. We achieve this through ethical
-            sourcing, quality control, global outreach, and partnerships with certified
-            manufacturers who prioritize sustainability and innovation.'
-      />
-
-      <Card
-        icon={<Lightbulb />}
-        heading='OUR VISION'
-        description='To lead the global transformation towards an eco-friendly and sustainable future by
-            offering innovative, high-performance bio-based material solutions​'
-      />
-    </section>
-  );
-}
-
-function Card({ icon, heading = '', description = '' }) {
-  return (
-    <div className={cn('about-us__card', 'bg-white !py-8 !px-6 shadow-lg font-josefin ')}>
-      <h4
-        className={cn(
-          'text-center uppercase text-brand-500 text-2xl !mb-2',
-          'flex justify-center gap-2'
-        )}>
-        {icon} {heading}
-      </h4>
-      <p className='text-zinc-700 leading-snug'>{description}</p>
+    <div className='relative h-[80vh] max-h-180  aspect-4/7'>
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload='auto'
+        className='w-full h-full object-contain'>
+        <source src='/about/marque.mp4' type='video/mp4' />
+      </video>
     </div>
   );
 }
+
+function CardAbout({ icon, heading = '', description = '' }) {
+  return (
+    <div
+      className={cn('bg-white !py-8 !px-0 xs:!px-6   ', ' xs:shadow-lg sm:max-w-[80vw] !mx-auto ')}>
+      <div className=' flex items-end gap-1 xs:gap-2 !mb-4'>
+        <span
+          className={cn(
+            'bg-brand-600 !p-3  aspect-square rounded-full ',
+            'grid place-items-center'
+          )}>
+          {icon}
+        </span>
+        <h4 className={cn(' uppercase text-brand-500 text-2xl xs:text-3xl !mb-2')}>{heading}</h4>
+      </div>
+      <p className='text-zinc-700 leading-snug text-base  lg:text-lg text-justify'>{description}</p>
+    </div>
+  );
+}
+
+// function Card({ icon, heading = '', description = '' }) {
+//   return (
+//     <div className={cn('about-us__card', 'bg-white !py-8 !px-6 shadow-lg font-josefin ')}>
+//       <h4
+//         className={cn(
+//           'text-center uppercase text-brand-500 text-2xl !mb-2',
+//           'flex justify-center gap-2'
+//         )}>
+//         {icon} {heading}
+//       </h4>
+//       <p className='text-zinc-700 leading-snug'>{description}</p>
+//     </div>
+//   );
+// }
 
 function ImageCardText({ line1 = '', line2 = '', className = '' }) {
   return (

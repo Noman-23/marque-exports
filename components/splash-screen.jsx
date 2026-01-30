@@ -19,11 +19,10 @@ export function SplashScreen({ onFinish }) {
       onComplete: onFinish, // 🔥 direct
     });
 
-    preloadAssets().catch(() => {}); // background me
-
+    preloadAssets().catch(() => {});
     tl.to(counter, {
       value: 100,
-      duration: 2,
+      duration: 1,
       ease: 'power2.out',
       onUpdate: () => {
         if (numberRef.current) {
@@ -31,10 +30,12 @@ export function SplashScreen({ onFinish }) {
         }
       },
     })
-      .to('.logo-icon', { scale: 1, opacity: 1, duration: 2 }, '<')
+      .to('.logo-icon', { scale: 1, opacity: 1, duration: 1 }, '<')
       .to('.number-container', { y: '200vh', duration: 0.8 }, '+=0.6')
       .to(loaderRef.current, { y: '-100%', duration: 0.8 })
       .to('.div-grey', { y: '-100%', duration: 0.8 }, '-=0.6');
+
+    tl.timeScale(1.5);
   }, []);
 
   return (

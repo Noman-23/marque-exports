@@ -14,7 +14,7 @@ export function Footer() {
           <h3 className='text-4xl !mb-2 font-shrikhand uppercase'>Marque Exports</h3>
           <p className='text-xl'>Sustainable and Vegan leathers</p>
         </div>
-        <div className='font-josefin text-2xl text-right'>
+        <div className='font-josefin text-2xl sm:text-right'>
           <p className='!mb-2'>
             <a className='animated-link' href='tel:+91 7841815825'>
               +91 7841815825

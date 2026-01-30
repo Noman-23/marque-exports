@@ -36,7 +36,7 @@ export default function RootLayout({ children }) {
       <body
         className={cn(
           `${shrikhand.variable} ${raleway.variable} ${josefin.variable} antialiased`,
-          'bg-zinc-50 min-h-screen  '
+          'bg-zinc-50 min-h-screen  overflow-hidden '
         )}>
         <Providers>
           <AppLoader>

@@ -18,6 +18,9 @@ export const metadata = {
 export default function HomePage() {
   return (
     <>
+      <p className='text-center text-zinc-700 !px-1 text-sm md:text-base'>
+        <b>premium</b> VEGAN LEATHER (we accept B2B, OEM and private label orders)
+      </p>
       <HeroSection />
       <Category />
       <Accessories />

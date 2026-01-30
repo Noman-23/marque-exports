@@ -48,8 +48,8 @@ function InitialPage() {
   useGSAP(() => {
     gsap.to(ref.current, {
       y: '-100%',
-      duration: 0.75,
-      delay: 3,
+      duration: 0.6,
+      delay: 1.8,
       ease: 'power2.inOut',
     });
   }, []);
@@ -63,7 +63,7 @@ function InitialPage() {
         ease: [0.76, 0, 0.24, 1],
         delay: 3,
       }}
-      className='fixed inset-0 bg-neutral-400 z-40'
+      className='fixed inset-0 bg-accent-200 z-40'
     />
   );
 }

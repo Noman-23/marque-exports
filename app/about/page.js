@@ -73,7 +73,7 @@ export default function AboutPage() {
 function AboutHeader() {
   return (
     <header>
-      <div className='flex flex-col w-max !mb-8 !mx-auto'>
+      <div className='flex flex-col w-max  !mx-auto'>
         <h2 className='text-7xl md:text-9xl'>ABOUT US</h2>
       </div>
 

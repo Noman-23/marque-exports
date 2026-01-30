@@ -23,14 +23,14 @@
 
 .mobile-sidebar.open ul li a {
   opacity: 0;
-  animation: buttonAppear 0.4s ease-out forwards;
+  animation: linkAppear 0.4s ease-out forwards;
 }
 
 .mobile-sidebar.open button {
   opacity: 0;
   position: relative;
   top: 0;
-  animation: linkAppear 0.4s ease-out forwards 1s;
+  animation: buttonAppear 0.4s ease-out forwards 0.8s;
 }
 
 .mobile-sidebar.open ul li:nth-child(1) a {

@@ -132,7 +132,7 @@ export function FAQSection() {
     setOpenIdx(updatedIndex);
   };
   return (
-    <section className='max-w-7xl !px-3 !mx-auto !mb-8'>
+    <section className='max-w-7xl !px-3 !mx-auto !mb-8 '>
       <SectionHeading>Frequently Asked Questions</SectionHeading>
 
       {FAQS.map((el, i) => (

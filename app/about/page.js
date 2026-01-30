@@ -74,10 +74,10 @@ function AboutHeader() {
   return (
     <header>
       <div className='flex flex-col w-max  !mx-auto'>
-        <h2 className='text-7xl md:text-9xl'>ABOUT US</h2>
+        <h2 className='text-5xl xs:text-7xl md:text-9xl'>ABOUT US</h2>
       </div>
 
-      <h3 className='text-brand-500 uppercase text-center text-3xl !mb-4'>
+      <h3 className='text-brand-500 uppercase text-center text-2xl xs:text-3xl !mb-4'>
         Innovative design is our passion
       </h3>
 

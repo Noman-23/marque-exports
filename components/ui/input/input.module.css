@@ -1,0 +1,56 @@
+.input__container {
+  position: relative;
+  height: 2em;
+  display: flex;
+  align-items: flex-end;
+  font-size: clamp(1rem, 0.9286rem + 0.3571vw, 1.25rem);
+  transition: all 300ms ease-in-out;
+
+
+
+  label {
+    position: absolute;
+    width: 100%;
+    top: 80%;
+    left: 1em;
+    transform: translateY(-80%);
+    font-size: 1em;
+    font-weight: 400;
+    pointer-events: none;
+    transition: .5s ease-in-out;
+  }
+
+  input {
+    border-bottom: 1px solid hsl(0, 0%, 13%);
+    outline: none;
+    width: 100%;
+    line-height: 1.5;
+    padding: 0 1em .25em;
+
+    &:focus {
+      border-bottom-width: 2px;
+
+    }
+
+  }
+
+  input:focus+label,
+  input:not(:placeholder-shown)+label,
+  input.active+label {
+    left: 0.5em;
+    top: 0%;
+    font-size: .8em;
+    /* font-weight: 600; */
+  }
+
+  input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px hsl(0, 0%, 98%) inset !important;
+    -webkit-text-fill-color: hsl(0, 0%, 12%) !important;
+    caret-color: hsl(0, 0%, 12%) !important;
+  }
+
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px hsl(0, 0%, 98%) inset !important;
+    -webkit-text-fill-color: hsl(0, 0%, 12%) !important;
+  }
+}

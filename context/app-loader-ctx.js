@@ -2,21 +2,31 @@
 import { SplashScreen } from '@/components/splash-screen';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { useState, useRef, createContext, useContext } from 'react';
+import { useState, useRef, createContext, useContext, useEffect } from 'react';
 
 export const AppReadyContext = createContext(false);
 
 export function AppLoader({ children }) {
-  const [loaded, setLoaded] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  // useEffect(() => {
+  //   if (!ready) {
+  //     console.log('not ready');
+  //     document.body.style.overflowY = 'hidden';
+  //     document.body.style.height = '100vh';
+  //   }
+  // }, [ready]);
 
   return (
-    <AppReadyContext.Provider value={loaded}>
-      {!loaded && (
+    <AppReadyContext.Provider value={ready}>
+      {/* {!ready && (
         <>
-          <SplashScreen onFinish={() => setLoaded(true)} />
+          <SplashScreen onFinish={() => setReady(true)} />
           <InitialPage />
         </>
-      )}
+      )} */}
+      <SplashScreen onFinish={() => setReady(true)} />
+      <InitialPage />
 
       {children}
     </AppReadyContext.Provider>
@@ -38,8 +48,8 @@ function InitialPage() {
   useGSAP(() => {
     gsap.to(ref.current, {
       y: '-100%',
-      duration: 0.75,
-      delay: 3,
+      duration: 0.6,
+      delay: 1.8,
       ease: 'power2.inOut',
     });
   }, []);
@@ -53,7 +63,7 @@ function InitialPage() {
         ease: [0.76, 0, 0.24, 1],
         delay: 3,
       }}
-      className='fixed inset-0 bg-neutral-400 z-40'
+      className='fixed inset-0 bg-accent-200 z-40'
     />
   );
 }

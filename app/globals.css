@@ -11,15 +11,98 @@
 :root {
   --background: hsl(0, 0%, 100%);
   --foreground: hsl(0, 0%, 9%);
-  --brand: hsl(84, 38%, 28%);
+
+  /* white */
+  --white-100: hsl(0, 0%, 96%);
+  --white-75: hsl(0, 0%, 92%);
+  --white-50: hsl(0, 0%, 88%);
+  --white-25: hsl(0, 0%, 84%);
+  /* white */
+
+  /* black */
+  --black-100: hsl(0, 0%, 3%);
+  --black-75: hsl(0, 0%, 6%);
+  --black-50: hsl(0, 0%, 9%);
+  --black-25: hsl(0, 0%, 12%);
+  /* black */
+
+  /* muted */
+  --muted-100: hsl(0, 0%, 20%);
+  --muted-90: hsl(0, 0%, 24%);
+  --muted-80: hsl(0, 0%, 28%);
+  --muted-70: hsl(0, 0%, 32%);
+  --muted-60: hsl(0, 0%, 36%);
+  --muted-50: hsl(0, 0%, 42%);
+  --muted-40: hsl(0, 0%, 48%);
+  --muted-30: hsl(0, 0%, 56%);
+  --muted-20: hsl(0, 0%, 62%);
+  --muted-10: hsl(0, 0%, 68%);
+  /* muted */
+
+  /* brand */
+  --brand-50: hsl(186, 33%, 94%);
+  --brand-100: hsl(183, 31%, 88%);
+  --brand-200: #afd2d5;
+  --brand-300: #87bcc1;
+  --brand-400: #5fa5ac;
+  --brand-500: hsl(185, 47%, 40%);
+  --brand-600: #2c7279;
+  --brand-700: #21565b;
+  --brand-800: #16393c;
+  --brand-900: #0b1d1e;
+  /* brand */
+
+  /* accent */
+  --accent-50: #fbf8f5;
+  --accent-100: #f7f1eb;
+  --accent-200: #efe3d6;
+  --accent-300: #e6d5c2;
+  --accent-400: #dec7ad;
+  --accent-500: #d6b999;
+  --accent-600: #ab947a;
+  --accent-700: #806f5c;
+  --accent-800: #564a3d;
+  --accent-900: #2b251f;
+  /* accent */
+
 }
 
 @theme inline {
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --color-brand: var(--brand);
+  /* brand */
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  /* accent */
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+  /* accent */
+
+
+  /* fonts */
   --font-shrikhand: var(--font-shrikhand);
   --font-raleway: var(--font-raleway);
+  --font-josefin: var(--font-josefin);
+  /* fonts */
+  /* breakpoint */
+  --breakpoint-xs: 520px;
+  /* breakpoint */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -37,9 +120,8 @@ body {
 }
 
 body {
-  /* background: hsl(0, 0%, 93%); */
-  /* color: var(--foreground); */
-  font-family: var(--font-raleway), Arial, Helvetica, sans-serif;
+  /* font-family: var(--font-raleway), Arial, Helvetica, sans-serif; */
+  font-family: var(--font-josefin), Arial, Helvetica, sans-serif;
 
 }
 
@@ -62,23 +144,31 @@ p {
   margin: 0;
 } */
 
-
-.slider-container {
-  user-select: none;
+.section-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
 }
+
+
 
 .slider-img {
   width: 100%;
   height: 100%;
+  max-height: 75vh;
   object-fit: contain;
-  object-position: top;
+  /* object-position: top; */
   user-select: none;
 }
 
-
-
 .animated-link {
   position: relative;
+  font-weight: 600;
+  transition: all 0.3s ease-out;
+}
+
+.animated-link.active {
+  color: var(--brand-500);
 }
 
 .animated-link::after {
@@ -97,4 +187,33 @@ p {
 .animated-link:hover::after {
   transform-origin: left;
   transform: scaleX(1);
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 1.25rem;
+  padding: 1em;
+  /* border: 1px solid currentColor; */
+
+  .hamburger-line-1 {
+    width: 1.5rem;
+    transform-origin: left;
+    transition: all .3s ease-out;
+  }
+
+  .hamburger-line-2 {
+    width: 2rem;
+    transform-origin: left;
+    transition: all .3s ease-out;
+  }
+}
+
+.hamburger:hover .hamburger-line-1 {
+  transform: scaleX(125%);
+}
+
+.hamburger:hover .hamburger-line-2 {
+  transform: scaleX(75%);
 }

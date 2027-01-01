@@ -1,0 +1,110 @@
+.mobile-sidebar {
+  transform-origin: left center;
+  z-index: 888;
+  will-change: transform, opacity;
+}
+
+.mobile-sidebar.open {
+  animation: sidebarOpen 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: auto;
+}
+
+.mobile-sidebar.close {
+  animation: sidebarClose 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.mobile-sidebar ul li a {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: all 0.4s ease;
+}
+
+
+
+.mobile-sidebar.open ul li a {
+  opacity: 0;
+  animation: linkAppear 0.4s ease-out forwards;
+}
+
+.mobile-sidebar.open button {
+  opacity: 0;
+  position: relative;
+  top: 0;
+  animation: buttonAppear 0.4s ease-out forwards 0.8s;
+}
+
+.mobile-sidebar.open ul li:nth-child(1) a {
+  animation-delay: 0.8s;
+}
+
+.mobile-sidebar.open ul li:nth-child(2) a {
+  animation-delay: 0.9s;
+}
+
+.mobile-sidebar.open ul li:nth-child(3) a {
+  animation-delay: 1s;
+}
+
+.mobile-sidebar.open ul li:nth-child(4) a {
+  animation-delay: 1.1s;
+}
+
+.mobile-sidebar.open ul li:nth-child(5) a {
+  animation-delay: 1.2s;
+}
+
+@keyframes buttonAppear {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+
+  }
+}
+
+@keyframes linkAppear {
+  0% {
+    opacity: 0;
+    top: 2rem;
+  }
+
+  100% {
+    opacity: 1;
+    top: 0;
+
+  }
+}
+
+@keyframes sidebarOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0, 0);
+  }
+
+  33% {
+    opacity: 1;
+    transform: scale(1, 0.005);
+  }
+
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes sidebarClose {
+  0% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+
+  50% {
+    transform: scale(1, 0.005);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0, 0);
+  }
+}
